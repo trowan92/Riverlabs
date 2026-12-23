@@ -26,7 +26,7 @@ Un **registrador Riverlabs** es un dispositivo de código abierto y bajo coste p
 |---------|-------------------|-------|
 | **Alcance** | 0.3m - 5m | 0.05m - 40m |
 | **Precisión** | ±10mm | ±25mm |
-| **Autonomía de la batería** | 30-60 días | 15-30 días |
+| **Consumo** | Bajo (unos 2,3 mA midiendo) | Alto (65–85 mA a 5 V midiendo) |
 | **Coste** | Menor (~30 USD por sensor) | Mayor (~150 USD por sensor) |
 | **Sensibilidad a la temperatura** | Sí (compensación integrada) | No |
 | **Funciona con nieve/espuma** | No (absorben la señal) | Sí |
@@ -44,7 +44,7 @@ Un **registrador Riverlabs** es un dispositivo de código abierto y bajo coste p
 - Hay temperaturas extremas (el lidar no se ve afectado)
 - La precisión es menos crítica (±25mm es aceptable)
 
-Consulta la [guía de identificación del registrador](../quick-start/logger-identification.md) para una comparación detallada.
+Consulta la [especificaciones técnicas](../hardware/technical-specifications.md) para una comparación detallada.
 
 ---
 
@@ -72,21 +72,14 @@ Consulta la [guía de identificación del registrador](../quick-start/logger-ide
 
 ### ¿Cuánto dura la batería?
 
-**Depende de la configuración:**
+**Depende de la configuración.** La energía se reparte entre cuatro cosas:
 
-**Wari (ultrasónico), solo SD:**
-- Registro cada 15 minutos: 30-60 días
-- Registro cada 5 minutos: 15-30 días
-- Registro cada minuto: 7-10 días
+- **Reposo.** Una Rio Node v5.1 consume 11–16 µA en reposo, solo unos 0,3–0,4 mAh al día.
+- **Medición.** El sensor está encendido unos 2 segundos por medición. Un MaxBotix consume unos 2,3 mA; un lidar, 65–85 mA a 5 V. Con intervalos de registro más cortos hay más mediciones.
+- **Envío.** Un módem celular consume unos 235 mA de media mientras está conectado (hoja de datos de Digi), así que el número de envíos al día suele decidir la autonomía de un registrador con telemetría.
+- **Autodescarga de la batería**, un pequeño porcentaje al mes en las celdas de litio, que en una celda pequeña es comparable al consumo en reposo de la propia placa.
 
-**Lidar, solo SD:**
-- Registro cada 15 minutos: 15-30 días
-- Registro cada 5 minutos: 7-15 días
-- Registro cada minuto: 3-5 días
-
-**Con telemetría (consumo adicional por transmisión):**
-- Transmisión cada hora: reduce la autonomía un 30-40 %
-- Transmisión diaria: reduce la autonomía un 10-20 %
+Un registrador ultrasónico sin telemetría es el que menos consume; un registrador lidar que envía datos a menudo es el que más. Estamos reuniendo cifras de campo para cada configuración; mientras tanto, comprueba una instalación nueva midiendo su consumo en reposo (consulta los [Diagramas de Flujo de Diagnóstico](diagnostic-flowcharts.md)).
 
 **Factores:**
 - Capacidad de la batería (2600mAh habitualmente)
@@ -101,6 +94,8 @@ Consulta la [guía de baterías y alimentación](../hardware/battery-power-guide
 ### ¿Puedo añadir alimentación solar?
 
 El modelo wari cuenta con circuito electronico para carga solar, y esta activado o desactivado durante el ensamblaje. No se recomienda la activació por el usuario. Si la alimentación del panel solar original no es suficiente, se puede cambiar por otro panel mas grande, mientras que el voltaje del panel es de **6V**.
+
+La Rio Node v5.1 tiene un cargador solar integrado (puente SJ3 en 1–2 al montarla). Conecta el panel al borne verde SOLAR. Las placas con solar cargan hasta 4,2 V, así que usa solo celdas LiPo o de iones de litio de 3,7 V, nunca LiFePO4. Consulta [Rio Node v5.1](../hardware/rio-node-v5-1.md#bateria).
 
 ---
 
@@ -580,10 +575,13 @@ df['water_depth_mm'] = installation_height - df['Distance_mm']
 - `set_clock/set_clock.ino` - Ajuste de la hora del RTC
 
 **Bibliotecas utilizadas:**
-- RTClib (Adafruit)
+- RTC (Makuna)
 - SdFat (Bill Greiman)
-- LowPower (Rocket Scream)
-- XBee (Digi)
+- LowPower_LowPowerLab (LowPowerLab)
+- AltSoftSerial (Paul Stoffregen), para el XBee
+- LIDAR-Lite (Garmin)
+- SPIMemory (Prajwal Bhattaram)
+- RadioHead (Mike McCauley), solo sketches LoRa
 - Wire (I2C, integrada)
 
 **Documentación:**

@@ -367,10 +367,7 @@ flowchart TD
 - **¿Necesitas medir tan a menudo?**
     - **Sí (p. ej., eventos)** → **SOLUCIÓN: El mayor consumo es normal. Utiliza una batería mayor o energía solar.**
     - **No** → **SOLUCIÓN: Amplía el intervalo a 15 minutos**
-- **Autonomía prevista:**
-    - 1 minuto: ~7 días
-    - 5 minutos: ~15 días
-    - 15 minutos: ~30–60 días
+- **Autonomía prevista:** depende de la batería, del sensor y de la frecuencia con que se envían datos, así que no hay una cifra única. Cada medición adicional cuesta energía: reducir el intervalo a la mitad duplica aproximadamente la energía dedicada a medir. Para comprobar el propio registrador, mide su consumo en reposo (P10).
 
 **P4: Intervalo razonable, pero consumo elevado**
 
@@ -380,10 +377,9 @@ flowchart TD
 
 **P5: Consumo del lidar**
 
-- **Autonomía prevista:** ~15–30 días (medición cada 15 minutos, 3.7 V 2600 mAh)
-- **¿Dura mucho menos de una semana?**
-    - **SOLUCIÓN: Comprueba si el firmware deja el sensor activo o si hay un cortocircuito**
-- **Dura 10–15 días** → Normal para lidar
+- **Un lidar consume mucho más que un sensor ultrasónico:** 65 mA en espera y 85 mA midiendo, a 5 V (hoja de datos de Garmin), frente a unos 2,3 mA del MaxBotix.
+- **¿Se apaga el lidar entre mediciones?** Mide el consumo en reposo (P10). Si está muy por encima de la cifra de una placa en buen estado, la alimentación de 5 V o el lidar siguen encendidos.
+    - **SOLUCIÓN: Comprueba si el firmware deja el sensor encendido o si hay un cortocircuito**
 
 **P6: CON TELEMETRÍA: ¿Frecuencia de transmisión?**
 
@@ -420,10 +416,10 @@ flowchart TD
 
 **P10: Diagnóstico de hardware**
 
-- **Mide la corriente con un amperímetro:**
-    - Reposo: <1 mA
-    - Midiendo: <50 mA (ultrasónico) o <100 mA (lidar)
-    - Transmitiendo: ~200 mA
+- **Mide la corriente con un amperímetro que mida microamperios** (un multímetro normal en su escala de µA, o un uCurrent):
+    - Reposo: una Rio Node v5.1 en buen estado consume **11–16 µA**. Cualquier valor por encima de unos 30 µA hay que revisarlo; por encima de 100 µA algo sigue despierto (radio, tarjeta SD, sensor)
+    - Midiendo: unos pocos mA (ultrasónico) o unos 100 mA (lidar), durante unos segundos
+    - Transmitiendo: hasta unos 250 mA de media (celular), con picos breves de unos 550 mA
 - **¿Consumo mucho mayor?**
     - **SOLUCIÓN: Fallo de hardware (cortocircuito o componente defectuoso)**
     - Inspecciona la PCB, prueba los componentes o sustituye el registrador

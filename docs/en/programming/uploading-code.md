@@ -138,8 +138,10 @@ When operating, the logger sends messages to the serial port during operation. T
     - Re-seat the FTDI cable firmly
 
 3. **Check board settings**
-    - Board: Arduino Pro or Pro Mini
-    - Processor: ATmega328P (3.3 V, 8 MHz)
+    - Board: MiniCore → ATmega328
+    - Clock: External 8 MHz
+    - Variant: 328P / 328PA
+    - Bootloader: Yes (UART0)
     - Correct port selected
 
 4. **Try different USB port** on your computer
@@ -164,9 +166,12 @@ When operating, the logger sends messages to the serial port during operation. T
 
 This error can occur for any missing library:
 
-- `LowPower.h` → Install Rocketscream LowPower (manual installation required)
+- `LowPower.h` → Install LowPower_LowPowerLab by LowPowerLab
 - `RtcDS3231.h` → Install RTC by Makuna
 - `AltSoftSerial.h` → Install AltSoftSerial (cellular models only)
+- `LIDARLite_v3HP.h` → Install LIDAR-Lite by Garmin
+- `SPIMemory.h` → Install SPIMemory
+- `RH_RF95.h` → Install RadioHead (LoRa sketches only)
 
 ---
 
@@ -192,9 +197,9 @@ This error can occur for any missing library:
 
 **Possible causes:**
 
-1. **Wrong processor speed/voltage**
-    - Must be **3.3 V, 8 MHz** not 5 V, 16 MHz
-    - Re-select correct processor and re-upload
+1. **Wrong clock setting**
+    - Clock must be **External 8 MHz** (MiniCore), not 16 MHz
+    - Re-select the correct settings and re-upload
 
 2. **Battery voltage too low**
     - Check battery voltage with multimeter

@@ -27,7 +27,7 @@ A **Riverlabs logger** is an open-source, low-cost water level monitoring device
 |---------|-------------------|-------|
 | **Range** | 0.3m - 5m | 0.05m - 40m |
 | **Accuracy** | ±10mm | ±25mm |
-| **Battery life** | 30-60 days | 15-30 days |
+| **Power use** | Low (about 2.3 mA while measuring) | High (65–85 mA at 5 V while measuring) |
 | **Cost** | Lower (~$30 sensor) | Higher (~$150 sensor) |
 | **Temperature sensitivity** | Yes (built-in compensation) | No |
 | **Works in snow/foam** | No (absorbed) | Yes |
@@ -45,27 +45,20 @@ A **Riverlabs logger** is an open-source, low-cost water level monitoring device
 - Temperature extremes (Lidar unaffected)
 - Accuracy less critical (±25mm acceptable)
 
-See [Logger Identification Guide](../quick-start/logger-identification.md) for detailed comparison.
+See [Technical Specifications](../hardware/technical-specifications.md) for a detailed comparison.
 
 ---
 
 ### How long does the battery last?
 
-**It depends on configuration:**
+**It depends on configuration.** The energy goes to four things:
 
-**ultrasonic, SD-only:**
-- 15-minute logging: 30-60 days
-- 5-minute logging: 15-30 days
-- 1-minute logging: 7-10 days
+- **Sleeping.** A Rio Node v5.1 sleeps at 11–16 µA, which is only about 0.3–0.4 mAh a day.
+- **Measuring.** The sensor is on for about 2 seconds per measurement. A MaxBotix draws about 2.3 mA; a lidar draws 65–85 mA at 5 V. Shorter logging intervals mean more measurements.
+- **Sending.** A cellular modem draws around 235 mA on average while it is connected (Digi datasheet), so the number of sends a day often decides the battery life of a telemetry logger.
+- **Battery self-discharge**, a few percent a month for lithium cells, which on a small cell is comparable to the board's own sleep use.
 
-**Lidar, SD-only:**
-- 15-minute logging: 15-30 days
-- 5-minute logging: 7-15 days
-- 1-minute logging: 3-5 days
-
-**With telemetry (add transmission overhead):**
-- Hourly transmission: Reduce by 30-40%
-- Daily transmission: Reduce by 10-20%
+An ultrasonic logger without telemetry uses the least; a lidar logger that sends often uses the most. We are collecting field figures for each configuration; until then, check a new set-up by measuring its sleep current (see [Diagnostic Flowcharts](diagnostic-flowcharts.md)).
 
 **Factors:**
 - Battery capacity (2600mAh typical)
@@ -80,6 +73,8 @@ See [Battery & Power Guide](../hardware/battery-power-guide.md) for detailed cal
 ### Can I add solar power?
 
 The wari model contains a solar charging circuit, which is activated or deactivated at assembly. We do not recommend users to change this setting. If the solar panel of a logger with active charging circuit is too small, then it can be replaced by a larger solar panel, as long as the output voltage of the panel is **6V**.
+
+The Rio Node v5.1 has a built-in solar charger (jumper SJ3 set to 1–2 at assembly). Connect the panel to the green SOLAR terminal. Solar boards charge to 4.2 V, so use 3.7 V LiPo or Li-ion cells only, never LiFePO4. See [Rio Node v5.1](../hardware/rio-node-v5-1.md#battery).
 
 ---
 
@@ -504,8 +499,8 @@ df['water_depth_mm'] = installation_height - df['Distance_mm']
 **Time synchronization:**
 
 **RTC accuracy:**
-- DS3231 RTC: ±2 ppm (parts per million)
-- Drift: ~1 minute per year
+- DS3231 RTC (older boards): ±2 ppm (parts per million), about 1 minute per year
+- MAX31328 RTC (Rio Node v5.x): also temperature-compensated; see its datasheet
 - Sufficient for most applications
 
 **Synchronization methods:**
@@ -546,10 +541,13 @@ df['water_depth_mm'] = installation_height - df['Distance_mm']
 - `precip_SD/precip_SD.ino` - Precipitation logger (different sensor)
 
 **Libraries used:**
-- RTClib (Adafruit)
+- RTC (Makuna)
 - SdFat (Bill Greiman)
-- LowPower (Rocket Scream)
-- XBee (Digi)
+- LowPower_LowPowerLab (LowPowerLab)
+- AltSoftSerial (Paul Stoffregen), for the XBee
+- LIDAR-Lite (Garmin)
+- SPIMemory (Prajwal Bhattaram)
+- RadioHead (Mike McCauley), LoRa sketches only
 - Wire (I2C, built-in)
 
 **Documentation:**

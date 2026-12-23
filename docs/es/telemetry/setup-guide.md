@@ -447,7 +447,7 @@ Antes de la instalación definitiva:
 
 **Consumo del XBee:**
 
-- Suspensión: <1 mA.
+- Suspensión: 11–16 µA en una Rio Node v5.1 en buen estado (por encima de unos 100 µA, algo sigue despierto).
 - Conectado en reposo: ~10 mA.
 - Transmisión: ~200 mA (5–10 segundos).
 

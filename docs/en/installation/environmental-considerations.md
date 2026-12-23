@@ -57,8 +57,8 @@
 
 **Sun Protection Methods:**
 
-![Sun shield design](../assets/images/sun-shield-diagram.png)<br>
-*Simple sun shield reduces internal temperature by 15–20°C*
+![Sun shield over a deployed logger](../assets/images/sun-shield.jpg){ data-spots="sun-shield" }<br>
+*A simple sun shield keeps direct sun off the enclosure while air flows underneath. The lid is drawn clear to show the inside; the lids on deployed loggers are not normally see-through. For a version with every label printed, see the [labelled sun shield diagram](../assets/images/sun-shield-diagram.jpg).*
 
 1. **Sun Shields:**
     - Aluminum or white plastic sheet
@@ -91,10 +91,11 @@
 
 **Water Pooling Prevention:**
 
-![Drainage design](../assets/images/drainage-design.png)
+![Cable entries on a deployed logger](../assets/images/cable-entries.jpg){ data-spots="cable-entries" }<br>
+*Each cable gland sits in the middle of an end wall, and each cable drops below its gland before it goes anywhere else, so water runs off the cable instead of into the gland. The antenna and the reset button face up, so keep their seals tight. For a version with every label printed, see the [labelled drainage diagram](../assets/images/drainage-design.jpg).*
 
 - Tilt enclosure 5–10° for runoff
-- Cables exit from bottom
+- Cables drop below their glands before running away, and any fitting that faces up is sealed
 - No horizontal surfaces collecting water
 
 #### Condensation

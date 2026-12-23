@@ -83,9 +83,11 @@ markdown_extensions:
 
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/diagram-labels.css
 
 extra_javascript:
   - assets/javascripts/extra.js
+  - assets/javascripts/diagram-labels.js
 
 extra:
   social:
@@ -110,6 +112,7 @@ nav:
           - Configuración de Arduino: operation/quick-start/arduino-setup.md
           - Lista de Verificación para la Primera Implementación: operation/quick-start/first-deployment-checklist.md
       - Hardware:
+          - Rio Node v5.1: operation/hardware/rio-node-v5-1.md
           - Especificaciones Técnicas: operation/hardware/technical-specifications.md
           - Guía de Baterías y Alimentación: operation/hardware/battery-power-guide.md
           # - Componentes Internos: operation/hardware/internal-components.md
@@ -117,6 +120,8 @@ nav:
           - Gestión de Datos: operation/hardware/data-handling.md
       - Solución de Problemas:
           - Diagramas de Flujo de Diagnóstico: operation/troubleshooting/diagnostic-flowcharts.md
+          - Problemas Habituales: operation/troubleshooting/common-issues.md
+          - Preguntas Frecuentes: operation/troubleshooting/faq.md
   - Instalación:
       - Posicionamiento del Sensor: installation/sensor-positioning.md
       - Guía de Montaje: installation/mounting-guide.md

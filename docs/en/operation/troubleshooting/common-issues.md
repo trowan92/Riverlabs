@@ -102,20 +102,20 @@ digitalWrite(XBEE_SLEEP_PIN, HIGH); // Sleep XBee when not transmitting
 
 **Step 2: Measure current draw**
 
-- Equipment needed: Multimeter with current measurement (mA mode)
+- Equipment needed: an ammeter that can read microamps (a multimeter on its µA range, or a uCurrent)
 - Disconnect battery, connect ammeter in series
 - Power on logger
 - Observe current:
-    - Sleep: <1 mA (good)
-    - Active/measuring: 50-100 mA (normal, brief)
-    - Continuous >50 mA: Not sleeping! (problem)
+    - Sleep: 11–16 µA on a healthy Rio Node v5.1 (good); above about 100 µA, something is staying awake
+    - Active/measuring: a few mA (ultrasonic) to about 100 mA (lidar), for a few seconds (normal, brief)
+    - Continuously in the mA range: Not sleeping! (problem)
 
 **Step 3: Check serial debug output**
 
 - Connect FTDI cable
 - Open Serial Monitor
 - Watch for:
-    - "Entering sleep" messages? (if not, sleep not triggered)
+    - "Sleeping" messages? (if not, sleep not triggered)
     - "XBee timeout" or similar? (stuck waiting for XBee)
     - Continuous output? (should be periodic, not constant)
 
@@ -247,7 +247,7 @@ Causes of no echo:
     - Solution: Wait for snow to melt, or use Lidar
 
 3. Beam width too narrow, missing target
-    - Ultrasound beam: ~15-20° cone
+    - Ultrasound beam: see the beam pattern in the MaxBotix HRXL-MaxSonar-WR datasheet
     - Small target (e.g., thin stream): May miss
     - Solution: Aim more carefully, or use wider beam sensor
 
@@ -262,8 +262,10 @@ Causes of no echo:
     - Pins making contact? (try re-seating cable)
 - Test with multimeter:
     - Measure voltage at sensor connector when logger active
-    - Should see 5V or 12V (depending on sensor model)
-    - No voltage: Power circuit failure on PCB
+    - Rio Node v5.1, MaxBotix: about 3.3 V between pins 2 and 3 of MAXBOTIX1, only while the logger is measuring (the logger switches the ground, pin 3)
+    - Rio Node v5.1, lidar: about 5 V between pins 1 and 6 of the LIDAR terminal, only while measuring
+    - Older boards: see the markings on your board
+    - No voltage while measuring: Power circuit failure on PCB
 
 **Step 4: Sensor replacement**
 
@@ -373,22 +375,22 @@ I2C is sensitive to:
 
 Solutions:
 
-- a) Add pull-up resistors (2.2kΩ or 4.7kΩ on SDA and SCL)
+- a) Add pull-up resistors (2.2kΩ or 4.7kΩ on SDA and SCL). The Rio Node v5.1 already has 10 kΩ pull-ups (RN2), and the LIDAR-Lite v3HP has its own 3 kΩ pull-ups (Garmin manual), so try the other steps first on that board
 - b) Shorten I2C wires
 - c) Add ferrite bead on cable
 - d) Shield cable if near strong RF source
 
-**Step 3: Code bug - overflow**
-```cpp
-// Bad code (potential overflow):
-int distance = lidar.read(); // int = -32768 to 32767
-// If actual distance > 32767mm, overflows to negative
+**Step 3: Code bug - signed arithmetic**
 
-// Good code:
-unsigned int distance = lidar.read(); // unsigned = 0 to 65535
-// Or:
-long distance = lidar.read(); // long = much larger range
+The LIDAR-Lite v3HP library returns the distance in centimetres as an unsigned 16-bit number. A negative value can only appear if the code stores it in a signed type and then subtracts an offset, or reads a value that was never written.
+```cpp
+// Riverlabs firmware (src/Rio_Sensors.cpp):
+reading = myLidarLite.readDistance(); // centimetres, uint16_t
+if (reading > 0) {                    // zero readings are skipped
+  readings[j++] = reading;
+}
 ```
+Check any changes you made to this code, and to the code that converts or averages the readings.
 
 **Step 4: XBee interference**
 
@@ -1035,20 +1037,22 @@ Arduino IDE:
 2. Search for library name (e.g., "SdFat")
 3. Find correct library:
    - "RTC" by Makuna
-   - "SdFat" by Bill Greiman  
+   - "SdFat" by Bill Greiman
    - "AltSoftSerial" by Paul Stoffregen
+   - "LowPower_LowPowerLab" by LowPowerLab
+   - "LIDAR-Lite" by Garmin
+   - "SPIMemory" by Prajwal Bhattaram
 4. Click Install
 5. Wait for installation
 6. Restart Arduino IDE
 7. Retry compilation
 ```
 
-**Step 2: Manual Installation (for Rocketscream LowPower)**
-```
-The LowPower library requires manual installation:
+**Step 2: Manual Installation (only for a library that is not in the Library Manager)**
 
-1. Go to https://github.com/rocketscream/Low-Power
-2. Click Code → Download ZIP
+The current code uses LowPower_LowPowerLab, which is in the Library Manager. The older Rocketscream Low-Power library also works (it compiles to the same code), but you do not need both. Manual installation is only needed for libraries such as RadioHead (LoRa sketches), if your Library Manager does not list it:
+```
+1. Download the library ZIP (for Rocketscream: https://github.com/rocketscream/Low-Power, Code → Download ZIP)
 3. Extract ZIP file
 4. Rename folder to "Low-Power" (if needed)
 5. Move folder to Arduino libraries directory:
@@ -1090,9 +1094,12 @@ Solution:
 |---------|--------|---------------------|----------|
 | RTC | Makuna | Library Manager | Real-time clock |
 | SdFat | Bill Greiman | Library Manager | SD card access |
-| Rocketscream LowPower | Rocketscream | Manual (GitHub) | Sleep modes |
+| LowPower_LowPowerLab | LowPowerLab | Library Manager | Sleep modes |
 | SoftwareSerial | Arduino | Built-in | Cellular models |
 | AltSoftSerial | Paul Stoffregen | Library Manager | Cellular models |
+| LIDAR-Lite | Garmin | Library Manager | Lidar sensor |
+| SPIMemory | Prajwal Bhattaram | Library Manager | Flash memory |
+| RadioHead | Mike McCauley | Manual, if not listed | LoRa sketches only |
 
 **⚙️ Prevention:**
 - Install all required libraries before first compile

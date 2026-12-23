@@ -367,10 +367,7 @@ flowchart TD
 - **Do you need measurements this often?**
     - **Yes (e.g., event logging)** → **SOLUTION: Normal high drain. Use larger battery or solar.**
     - **No** → **SOLUTION: Increase logging interval to 15 minutes**
-- **Expected battery life:**
-    - 1-min interval: ~7 days
-    - 5-min interval: ~15 days
-    - 15-min interval: ~30–60 days
+- **Expected battery life:** depends on the battery, the sensor and how often data is sent, so there is no single figure. Each extra measurement costs energy: halving the interval roughly doubles the energy spent on measuring. To check the logger itself, measure its sleep current (Q10).
 
 **Q4: Logging interval reasonable but battery still drains fast**
 
@@ -380,10 +377,9 @@ flowchart TD
 
 **Q5: Lidar power consumption**
 
-- **Expected lidar battery life:** ~15–30 days (15-min logging, 3.7 V 2600 mAh)
-- **Actual life much shorter (< 1 week)?**
-    - **SOLUTION: Check for firmware issues (sensor not sleeping), or hardware short**
-- **Life 10–15 days** → Normal for lidar
+- **A lidar draws much more power than an ultrasonic sensor:** 65 mA idle and 85 mA while measuring, at 5 V (Garmin datasheet), against about 2.3 mA for the MaxBotix.
+- **Is the lidar switched off between measurements?** Measure the sleep current (Q10). If it is far above the healthy figure, the 5 V supply or the lidar is staying on.
+    - **SOLUTION: Check for firmware issues (sensor not switched off), or a hardware short**
 
 **Q6: TELEMETRY LOGGER - Transmission frequency?**
 
@@ -420,10 +416,10 @@ flowchart TD
 
 **Q10: Hardware fault diagnosis**
 
-- **Measure current draw with ammeter:**
-    - Sleep mode: Should be <1 mA
-    - Active (measuring): <50 mA (ultrasonic) or <100 mA (lidar)
-    - Transmitting: ~200 mA
+- **Measure current draw with an ammeter that can read microamps** (a standard multimeter on its µA range, or a uCurrent):
+    - Sleep mode: a healthy Rio Node v5.1 sleeps at **11–16 µA**. Anything above about 30 µA needs checking; above 100 µA something is staying awake (radio, SD card, sensor)
+    - Active (measuring): a few mA (ultrasonic) or around 100 mA (lidar), for a few seconds
+    - Transmitting: up to about 250 mA average (cellular), with short peaks around 550 mA
 - **Current much higher than expected?**
     - **SOLUTION: Hardware fault (short, failing component)**
     - Requires: PCB inspection, component testing, or logger replacement

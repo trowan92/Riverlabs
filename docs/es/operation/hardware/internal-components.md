@@ -1,7 +1,7 @@
 # Referencia de componentes internos
 
 !!! abstract "Descripción general"
-    Esta pagina ofrece información detallada sobre los componentes internos de los registradores Riverlabs, su ubicación, función y necesidades de mantenimiento. No es conocimiento necesario para la operación de los equipos, pero puede ser util en el caso de reparaciones o alteraciones.
+    Esta pagina ofrece información detallada sobre los componentes internos de los registradores Riverlabs, su ubicación, función y necesidades de mantenimiento. Se escribió para las placas Wari y WMOnode; para la placa actual, con sus conectores, puentes y mapa de pines, vea [Rio Node v5.1](rio-node-v5-1.md). No es conocimiento necesario para la operación de los equipos, pero puede ser util en el caso de reparaciones o alteraciones.
 
 ## Distribución de los componentes
 
@@ -10,10 +10,10 @@
 La placa de circuito impreso (PCB) del registrador Riverlabs contiene los siguientes componentes principales:
 
 1. **Microcontrolador (CPU)**: Atmel Atmega328P
-2. **Reloj de tiempo real (RTC)**: RTC de precisión DS3231
+2. **Reloj de tiempo real (RTC)**: DS3231 (Wari, WMOnode) o MAX31328 (Rio Node v5.x)
 3. **Ranura para tarjeta SD**: Interfaz para tarjeta microSD (opcional)
 4. **Conector de programación FTDI**: Interfaz de programación serie de 6 pines
-5. **Contactos de la batería principal**: P. ej., portapilas para batería 18650
+5. **Contactos de la batería principal**: portapilas 18650 en las placas anteriores; clips para tamaño AA (14500) o el conector POWER en la Rio Node v5.1
 6. **Portapilas de la batería de respaldo**: Soporte para pila de botón CR1220
 7. **Regulación de alimentación**: Reguladores de tensión y protección
 8. **Zócalo XBee** (modelos con telemetría): Interfaz para módem celular
@@ -21,8 +21,8 @@ La placa de circuito impreso (PCB) del registrador Riverlabs contiene los siguie
 10. **Indicadores LED**: Indicación de estado
 11. **EEPROM**: Almacenamiento temporal externo de datos
 
-![Distribución de componentes de la PCB: próximamente](../../assets/images/pcb-layout-annotated.png)<br>
-*Plano anotado de la PCB que muestra la ubicación de los componentes*
+![Rio Node v5.1, cara superior, con las piezas principales coloreadas según su función](../../assets/images/rio-v51-board-top.jpg){ data-spots="board-top" }<br>
+*Cara superior de la Rio Node v5.1. Las placas anteriores son distintas. La cara de soldadura y un mapa con todas las etiquetas están en la página [Rio Node v5.1](rio-node-v5-1.md).*
 
 ---
 
@@ -48,9 +48,9 @@ La placa de circuito impreso (PCB) del registrador Riverlabs contiene los siguie
 - 32 KB de memoria flash (almacenamiento del programa)
 - 2 KB de SRAM (memoria de trabajo)
 - 1 KB de EEPROM (búfer de datos opcional)
-- Frecuencia de reloj de 16 MHz (pero operado a 8 MHz)
+- Reloj de 8 MHz (resonador externo)
 
-### 2. Reloj de tiempo real (DS3231)
+### 2. Reloj de tiempo real (DS3231 o MAX31328)
 
 **Ubicación:**
 
@@ -65,8 +65,8 @@ La placa de circuito impreso (PCB) del registrador Riverlabs contiene los siguie
 
 **Especificaciones:**
 
-- Precisión: ±2 ppm (±1 minuto/año)
-- Intervalo de temperatura: -40°C a +85°C
+- Pieza: DS3231 en las placas Wari y WMOnode; MAX31328 en la Rio Node v5.x. Ambos son relojes con compensación de temperatura
+- Precisión: consulte la hoja de datos de la pieza de su placa
 - Entrada de alimentación de respaldo para CR1220
 - Interfaz de comunicación I2C
 
@@ -220,20 +220,25 @@ Lado GRN         Lado BLK
 !!! tip "Esencial para resolver problemas"
     Los pines DBG son muy útiles para diagnosticar problemas sobre el terreno. Puede conectarlos con el registrador ya instalado para ver qué ocurre sin retirar la tarjeta SD ni reprogramarlo.
 
-**Mensajes de depuración habituales:**
+**Ejemplo de salida de depuración** (`wari_v2.1.ino`, capturada con el firmware funcionando en un emulador; el texto exacto cambia de un sketch a otro):
 
 ```
---- Wari Logger Boot ---
-RTC Init: OK
-SD Card Init: OK
-Time: 2026-01-03 14:35:22
-Sensor: 1.234m
-SD Write: OK
-XBee Wake
-TX: Data sent
-XBee Sleep
-Entering sleep...
+This is Riverlabs Wari v2.1 (optiboot), compiled on Dec 17 2026
+Current time is 2026/12/17 11:58:40 UTC
+Flushing EEPROM... SD card found.
+2026/12/17 10:58:55, 1230, 1231, 1232, 1233, 1234, 1235, 1236, 1230, 1231, 1232, 3900, 1150, 0
+...
+Powering off SD card
+EEPROM flushed.
+Sleeping
+Waking up!
+Sleeping
+Waking up!
+2026/12/17 12:00:00,1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 3.89
+Sleeping
 ```
+
+Las líneas que empiezan por una fecha son mediciones: la hora, luego diez lecturas de distancia en milímetros, y después la tensión de la batería y otros valores. Las líneas que aparecen durante «Flushing EEPROM» son mediciones anteriores que se copian a la tarjeta SD.
 
 ### 5. Contactos de la batería principal
 
@@ -244,7 +249,7 @@ Entering sleep...
 **Función:**
 
 - Conexión de alimentación principal
-- Interfaz para batería 18650
+- Portapilas 18650 en las placas anteriores; en la Rio Node v5.1, clips para tamaño AA (14500) o un paquete en el conector POWER
 - Terminales positivo y negativo
 
 **Mantenimiento:**
@@ -428,7 +433,8 @@ Puede programar el registrador en tres configuraciones:
 **Tipos:**
 
 - **Wari:** bornera de tornillo de 3–4 pines o conector JST
-- **Lidar:** conector JST de 6 pines
+- **Lidar:** conector de 6 pines (un borne de tornillo de 6 vías en la Rio Node v5.1)
+- **Rio Node v5.1:** vea la [tabla de conectores](rio-node-v5-1.md#conectores)
 
 **Función:**
 
@@ -445,22 +451,23 @@ Puede programar el registrador en tres configuraciones:
 
 **Configuración de pines (típica):**
 
-**Wari (MB7389):**
+**MaxBotix MB7389 en la Rio Node v5.1 (Molex KK de 3 pines):**
 ```
-1. +5V (power)
-2. Serial Out
-3. Serial In (sometimes unused)
-4. GND
+1. RX (salida serie del sensor, contacto 5 del MB7389)
+2. 3,3 V (contacto 6 del MB7389)
+3. GND, conmutada por el registrador (contacto 7 del MB7389)
 ```
 
-**Lidar (Garmin):**
+Las placas Wari anteriores usaban un borne de 3–4 pines; compruebe las marcas de su placa.
+
+**Lidar (Garmin LIDAR-Lite v3HP), en el mismo orden que los colores del cableado de Garmin:**
 ```
-1. Power Enable
-2. Mode Control
-3. +5V
-4. I2C SDA
-5. I2C SCL
-6. GND
+1. +5 V (rojo)
+2. Habilitación (naranja)
+3. Control de modo (amarillo)
+4. I2C SCL (verde)
+5. I2C SDA (azul)
+6. GND (negro)
 ```
 
 ### 10. Indicadores LED
@@ -469,14 +476,16 @@ Puede programar el registrador en tres configuraciones:
 
  - LED de montaje pasante o superficial
 
-**LED habituales:**
+**LED de la Rio Node v5.1:**
 
-| LED            | Color         | Función                       |
-|----------------|---------------|-------------------------------|
-| **Alimentación** | Rojo/verde  | Registrador encendido         |
-| **Actividad**  | Amarillo/azul | Medición en curso             |
-| **Error**      | Rojo          | Estado de error               |
-| **Telemetría** | Azul/verde    | Actividad del XBee            |
+| LED              | Color  | Función                                            |
+|------------------|--------|----------------------------------------------------|
+| **D7**           | Verde  | El cargador recibe alimentación (solar o fuente)   |
+| **D5**           | Rojo   | Batería cargándose                                 |
+| **D3**           | Rojo   | LED de estado, controlado por el firmware          |
+| **LED en J4**    | Cualquiera | LED de estado externo, la misma señal que D3   |
+
+Las placas anteriores tienen otros LED; compruebe las marcas de su placa.
 
 **Comportamiento de los LED:**
 
@@ -512,7 +521,7 @@ Puede programar el registrador en tres configuraciones:
 
 **Especificaciones:**
 
-- Normalmente 24LC512 o similar
+- M24512 en las placas que hemos comprobado (el 24LC512 es una pieza compatible)
 - Capacidad de 64 KB
 - Interfaz I2C
 - Memoria no volátil

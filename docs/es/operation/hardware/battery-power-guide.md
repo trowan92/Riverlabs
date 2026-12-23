@@ -22,6 +22,9 @@ Dependiendo del modelo, los registradores Riverlabs usan uno de dos tamaños de 
 | **14500**       | Li-ion (polímero de litio)                  | 3.7 V           | 600–800 mAh    | 14 mm × 50 mm | Más pequeña; menor capacidad                    |
 | **14500**       | LiFePO4 (fosfato de hierro y litio)       | 3.2 V           | 400–600 mAh    | 14 mm × 50 mm | Más segura; menor tamaño                        |
 
+!!! info "Rio Node v5.1"
+    La Rio Node v5.1 admite una celda 14500 (tamaño AA) en sus dos clips, o un paquete de baterías en su conector blanco POWER. Su cargador solar carga hasta 4,2 V, así que **las placas con solar deben usar celdas LiPo o de iones de litio de 3,7 V, no LiFePO4**. Vea [Rio Node v5.1](rio-node-v5-1.md#bateria).
+
 **Comparación de composiciones:**
 
 | Característica              | Li-ion (3.7 V)                       | LiFePO4 (3.2 V)                        |
@@ -283,13 +286,23 @@ La tensión de la batería indica la capacidad restante, pero los intervalos de 
 **Configuración solar habitual:**
 
 - Panel: 5–10 W, 6 V
+- Controlador de carga: integrado en la Rio Node v5.1 (TI BQ25185); las placas anteriores necesitan un controlador compatible con Li-ion de 3,7 V
 - Cable: resistente a la intemperie, con alivio de tensión
 - Montaje: ajustable según el ángulo del sol
 
+### Energía solar en la Rio Node v5.1
+
+La Rio Node v5.1 tiene su propio cargador, así que el panel se conecta directamente al borne verde SOLAR de 2 vías (pin 1 GND, pin 2 +). Un diodo Schottky impide que la batería se descargue hacia el panel por la noche. En las placas con solar, el puente SJ3 se deja en 1–2 al montarlas.
+
+- El cargador carga a 300 mA hasta 4,2 V (según el esquema de la v5.1). Use solo celdas LiPo o de iones de litio de 3,7 V.
+- El LED verde (D7) indica que el cargador recibe alimentación; el LED rojo (D5) indica que la batería se está cargando. Úselos para comprobar el cableado del panel a pleno sol.
+- La hoja de datos del cargador recomienda una entrada de hasta 5,5 V y detiene la carga por encima de unos 18 V.
+
 !!! warning "Limitaciones de la carga solar"
-    - Solo carga por encima de 0°C (desactivación automatica debajo de 0°C
+    - El cargador de la Rio Node v5.1 no mide la temperatura de la batería, así que también carga por debajo de 0 °C, algo que las celdas de iones de litio no toleran bien. Las placas anteriores con un controlador externo pueden detener la carga por debajo de 0 °C; consulte su hoja de datos.
     - Requiere buena exposición al sol; no es adecuada para lugares con mucha sombra
     - Puede no ser suficiente para compensar el consumo de la telemetría
+    - Con poca luz, el BQ25185 puede tomar unos 200 µA de la batería (un informe de un usuario en el foro E2E de TI, aún no medido en una Rio Node), más de lo que consume toda la placa en reposo
 
 ---
 

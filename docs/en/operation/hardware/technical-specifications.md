@@ -11,17 +11,20 @@ Here is an overview of the main characteristics of the Ultrasonic and Lidar mode
 | Specification         | Ultrasound           | Lidar                       |
 |-----------------------|----------------------|-----------------------------|
 | **Sensor Model**      | Maxbotix MB7389 HRXL | Garmin Lidarlite v3HP       |
-| **Measurement Range** | 0.3 m–5 m            | 0.05 m–35 m                 |
+| **Measurement Range** | 0.3 m–5 m            | up to 40 m (70% reflective target) |
 | **Resolution**        | 1 mm                 | 1 cm                        |
 | **Resolution (water level)** | 1 mm          | 1 cm                        |
 | **Resolution (temperature)** | 0.25°C        | 0.25°C                      |
 | **Resolution (voltage)**     | 0.01 V        | 0.01 V                      |
-| **Accuracy (water level)**   | ±5mm          | ± 1%                        |
-| **Beam Width**        | ~15° cone            | 8 milliradians              |
+| **Accuracy (water level)**   | ±5mm          | ±2.5 cm typical above 2 m, ±5 cm below 2 m |
+| **Beam Width**        | See the beam pattern in the MaxBotix datasheet | 8 milliradians divergence |
 | **Mounting Angle**    | Vertical preferred   | Up to 40° from the vertical |
 | **Target Surface**    | Water, solid objects | Most surfaces               |
 | **Temperature Range** | -40°C to +65°C       | -20°C to +60°C              |
 | **CPU**               | Atmel Atmega328      | Atmel Atmega328             |
+| **Sensor power**      | 2.3 mA at 3.3 V      | 65 mA idle, 85 mA measuring, at 5 V |
+
+Sensor figures are from the MaxBotix HRXL-MaxSonar-WR datasheet and the Garmin LIDAR-Lite v3HP operation manual. For the current logger board, with its connectors, battery options and measured sleep current, see [Rio Node v5.1](rio-node-v5-1.md).
 
 
 ## Physical Identification

@@ -1,7 +1,7 @@
 # Internal Components Reference
 
 !!! abstract "Overview"
-    This guide provides detailed information about the internal components of Riverlabs loggers, their locations, functions and maintenance requirements.
+    This guide provides detailed information about the internal components of Riverlabs loggers, their locations, functions and maintenance requirements. It was written for the Wari and WMOnode boards. For the current board, with its connectors, jumpers and pin map, see [Rio Node v5.1](rio-node-v5-1.md).
 
 ## Component Layout
 
@@ -10,10 +10,10 @@
 The Riverlabs logger PCB contains the following key components:
 
 1. **Microcontroller (CPU)**: Atmel Atmega328P
-2. **Real-Time Clock (RTC)**: DS3231 precision RTC
+2. **Real-Time Clock (RTC)**: DS3231 (Wari, WMOnode) or MAX31328 (Rio Node v5.x)
 3. **SD Card Slot**: MicroSD card interface (optional)
 4. **FTDI Programming Header**: 6-pin serial programming interface
-5. **Main Battery Contacts**: e.g., 18650 battery holder
+5. **Main Battery Contacts**: 18650 holder on older boards; AA-size (14500) clips or the POWER socket on the Rio Node v5.1
 6. **Backup Battery Holder**: CR1220 coin cell clip
 7. **Power Regulation**: Voltage regulators and protection
 8. **XBee Socket** (telemetry models): Cellular modem interface 
@@ -21,8 +21,8 @@ The Riverlabs logger PCB contains the following key components:
 10. **LED Indicators**: Status indication
 11. **EEPROM**: External data buffering
 
-![PCB component layout - coming soon](../../assets/images/pcb-layout-annotated.png)<br>
-*Annotated PCB layout showing component locations*
+![Rio Node v5.1, top side, with the main parts colour coded by job](../../assets/images/rio-v51-board-top.jpg){ data-spots="board-top" }<br>
+*Top side of the Rio Node v5.1. Older boards differ. The solder side and a fully labelled map are on the [Rio Node v5.1](rio-node-v5-1.md) page.*
 
 ---
 
@@ -48,13 +48,13 @@ The Riverlabs logger PCB contains the following key components:
 - 32 KB flash memory (program storage)
 - 2 KB SRAM (working memory)
 - 1 KB EEPROM (optional data buffer)
-- 16 MHz clock speed
+- 8 MHz clock (external resonator)
 
 **User Serviceable:**
 
 - No — do not attempt to remove or replace
 
-### 2. Real-Time Clock (DS3231)
+### 2. Real-Time Clock (DS3231 or MAX31328)
 
 **Location:**
 
@@ -69,8 +69,8 @@ The Riverlabs logger PCB contains the following key components:
 
 **Specifications:**
 
-- Accuracy: ±2 ppm (±1 minute/year)
-- Temperature range: -40°C to +85°C
+- Part: DS3231 on Wari and WMOnode boards; MAX31328 on the Rio Node v5.x. Both are temperature-compensated clocks
+- Accuracy: see the datasheet of the part on your board
 - Battery backup input for CR1220
 - I2C communication interface
 
@@ -224,20 +224,25 @@ GRN side          BLK side
 !!! tip "Essential for Troubleshooting"
     The DBG pins are invaluable for diagnosing issues in the field. You can connect them while the logger is deployed to see what's happening without removing the SD card or reprogramming.
 
-**Common Debug Messages:**
+**Example debug output** (`wari_v2.1.ino`, captured from the firmware running in an emulator; the exact text differs between sketches):
 
 ```
---- Wari Logger Boot ---
-RTC Init: OK
-SD Card Init: OK
-Time: 2026-01-03 14:35:22
-Sensor: 1.234m
-SD Write: OK
-XBee Wake
-TX: Data sent
-XBee Sleep
-Entering sleep...
+This is Riverlabs Wari v2.1 (optiboot), compiled on Dec 17 2026
+Current time is 2026/12/17 11:58:40 UTC
+Flushing EEPROM... SD card found.
+2026/12/17 10:58:55, 1230, 1231, 1232, 1233, 1234, 1235, 1236, 1230, 1231, 1232, 3900, 1150, 0
+...
+Powering off SD card
+EEPROM flushed.
+Sleeping
+Waking up!
+Sleeping
+Waking up!
+2026/12/17 12:00:00,1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 1234, 3.89
+Sleeping
 ```
+
+Lines that start with a date are measurements: the time, then ten distance readings in millimetres, then the battery voltage and other values. The lines printed during "Flushing EEPROM" are older measurements being copied to the SD card.
 
 ### 5. Main Battery Contacts
 
@@ -248,7 +253,7 @@ Entering sleep...
 **Function:**
 
 - Primary power connection
-- 18650 battery interface
+- 18650 holder on older boards; on the Rio Node v5.1, AA-size (14500) clips or a pack on the POWER socket
 - Positive and negative terminals
 
 **Maintenance:**
@@ -436,7 +441,8 @@ You can program the logger in three configurations:
 **Types:**
 
 - **Wari:** 3–4 pin screw terminal or JST
-- **Lidar:** 6-pin JST connector
+- **Lidar:** 6-pin connector (a 6-way screw terminal on the Rio Node v5.1)
+- **Rio Node v5.1:** see the [connector table](rio-node-v5-1.md#connectors)
 
 **Function:**
 
@@ -453,22 +459,23 @@ You can program the logger in three configurations:
 
 **Pin Configuration (typical):**
 
-**Wari (MB7389):**
+**MaxBotix MB7389 on the Rio Node v5.1 (3-pin Molex KK):**
 ```
-1. +5V (power)
-2. Serial Out
-3. Serial In (sometimes unused)
-4. GND
+1. RX (sensor serial out, MB7389 pad 5)
+2. 3.3 V (MB7389 pad 6)
+3. GND, switched by the logger (MB7389 pad 7)
 ```
 
-**Lidar (Garmin):**
+Older Wari boards used a 3–4 pin terminal; check the markings on your board.
+
+**Lidar (Garmin LIDAR-Lite v3HP), same order as the Garmin harness colours:**
 ```
-1. Power Enable
-2. Mode Control
-3. +5V
-4. I2C SDA
-5. I2C SCL
-6. GND
+1. +5 V (red)
+2. Power enable (orange)
+3. Mode control (yellow)
+4. I2C SCL (green)
+5. I2C SDA (blue)
+6. GND (black)
 ```
 
 ### 10. LED Indicators
@@ -477,14 +484,16 @@ You can program the logger in three configurations:
 
  - Through-hole or surface-mount LEDs
 
-**Common LEDs:**
+**LEDs on the Rio Node v5.1:**
 
-| LED           | Color       | Function                |
-|---------------|-------------|-------------------------|
-| **Power**     | Red/green   | Logger powered          |
-| **Activity**  | Yellow/blue | Measurement in progress |
-| **Error**     | Red         | Error condition         |
-| **Telemetry** | Blue/green  | XBee activity           |
+| LED              | Color  | Function                                      |
+|------------------|--------|-----------------------------------------------|
+| **D7**           | Green  | Charger has input power (solar or supply)     |
+| **D5**           | Red    | Battery charging                              |
+| **D3**           | Red    | Status LED, controlled by the firmware        |
+| **LED on J4**    | Any    | External status LED, same signal as D3        |
+
+Older boards have different LEDs; check the markings on your board.
 
 **LED Behavior:**
 
@@ -520,7 +529,7 @@ You can program the logger in three configurations:
 
 **Specifications:**
 
-- Typically 24LC512 or similar
+- M24512 on the boards we have checked (24LC512 is a compatible part)
 - 64 KB capacity
 - I2C interface
 - Non-volatile memory

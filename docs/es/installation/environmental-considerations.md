@@ -50,8 +50,8 @@ Las versiones del Wari con panel solar tienen un circuito interno que desactiva 
 
 **Métodos de protección solar:**
 
-![Diseño de protector solar](../assets/images/sun-shield-diagram.png)<br>
-*Un protector solar sencillo reduce la temperatura interna entre 15 y 20°C*
+![Protector solar sobre un registrador instalado](../assets/images/sun-shield.jpg){ data-spots="sun-shield" }<br>
+*Un protector solar sencillo evita que el sol dé directamente en la caja y deja circular el aire por debajo. La tapa se dibuja transparente para que se vea el interior; las tapas de los registradores instalados no suelen ser transparentes. Para una versión con todas las etiquetas impresas, vea el [diagrama etiquetado del protector solar](../assets/images/sun-shield-diagram.jpg) (en inglés).*
 
 1. **Protectores solares:**
     - Lámina de aluminio o plástico blanco
@@ -84,10 +84,11 @@ Las versiones del Wari con panel solar tienen un circuito interno que desactiva 
 
 **Prevención de acumulacion de agua:**
 
-![Diseño del drenaje](../assets/images/drainage-design.png)
+![Entradas de cables en un registrador instalado](../assets/images/cable-entries.jpg){ data-spots="cable-entries" }<br>
+*Cada prensaestopas está en el centro de una pared corta, y cada cable baja por debajo de su prensaestopas antes de ir a cualquier otro sitio, así que el agua escurre por el cable en lugar de entrar en el prensaestopas. La antena y el botón de reset miran hacia arriba, así que mantenga sus juntas bien apretadas. Para una versión con todas las etiquetas impresas, vea el [diagrama etiquetado del drenaje](../assets/images/drainage-design.jpg) (en inglés).*
 
 - Inclinar la caja entre 5 y 10° para favorecer la escorrentía
-- Hacer que los cables salgan por la parte inferior
+- Hacer que los cables bajen por debajo de sus prensaestopas antes de alejarse, y sellar cualquier accesorio que mire hacia arriba
 - Evitar superficies horizontales donde pueda acumularse agua
 
 #### Condensación

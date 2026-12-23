@@ -102,20 +102,20 @@ digitalWrite(XBEE_SLEEP_PIN, HIGH); // Sleep XBee when not transmitting
 
 **Paso 2: Mide el consumo de corriente**
 
-- Necesita el uso de un multímetro con medición de corriente (modo mA)
+- Necesitas un amperímetro que mida microamperios (un multímetro en su escala de µA, o un uCurrent)
 - Desconecta la batería y conecta el amperímetro en serie
 - Enciende el registrador
 - Observa la corriente:
-    - Reposo: <1 mA (bien)
-    - Activo/midiendo: 50-100 mA (normal, brevemente)
-    - >50 mA continuos: ¡no entra en reposo!
+    - Reposo: 11–16 µA en una Rio Node v5.1 en buen estado (bien); por encima de unos 100 µA, algo sigue despierto
+    - Activo/midiendo: desde unos pocos mA (ultrasónico) hasta unos 100 mA (lidar), durante unos segundos (normal, brevemente)
+    - Continuamente en el rango de los mA: ¡no entra en reposo!
 
 **Paso 3: Comprueba la salida serie de depuración**
 
 - Conecta el cable FTDI
 - Abre el monitor serie
 - Comprueba si hay:
-    - Mensajes «Entering sleep»; si no aparecen, no se activa el reposo
+    - Mensajes «Sleeping»; si no aparecen, no se activa el reposo
     - «XBee timeout» o similar; puede estar esperando al XBee
     - Salida continua; debería ser periódica
 
@@ -247,7 +247,7 @@ Posibles causas:
     - Solución: espera a que se derrita la nieve o utiliza lidar
 
 3. El haz no alcanza un objetivo pequeño
-    - Haz ultrasónico: cono de ~15-20°
+    - Haz ultrasónico: vea el diagrama del haz en la hoja de datos MaxBotix HRXL-MaxSonar-WR
     - Objetivo pequeño (p. ej., arroyo estrecho): puede no alcanzarlo
     - Solución: apunta con más cuidado o utiliza un sensor de haz más ancho
 
@@ -262,8 +262,10 @@ Posibles causas:
     - ¿Hacen contacto los pines? Vuelve a insertar el cable
 - Comprueba con el multímetro:
     - Mide la tensión en el conector del sensor mientras el registrador está activo
-    - Debería haber 5V o 12V (según el modelo de sensor)
-    - Si no hay tensión: fallo del circuito de alimentación de la PCB
+    - Rio Node v5.1, MaxBotix: unos 3,3 V entre los pines 2 y 3 de MAXBOTIX1, solo mientras el registrador mide (el registrador conmuta la tierra, pin 3)
+    - Rio Node v5.1, lidar: unos 5 V entre los pines 1 y 6 del borne LIDAR, solo mientras mide
+    - Placas anteriores: consulta las marcas de tu placa
+    - Si no hay tensión mientras mide: fallo del circuito de alimentación de la PCB
 
 **Paso 4: Sustituye el sensor**
 
@@ -373,25 +375,22 @@ I2C es sensible a:
 
 Soluciones:
 
-- a) Añade resistencias de pull-up (2.2kΩ o 4.7kΩ en SDA y SCL)
+- a) Añade resistencias de pull-up (2.2kΩ o 4.7kΩ en SDA y SCL). La Rio Node v5.1 ya tiene pull-ups de 10 kΩ (RN2), y el LIDAR-Lite v3HP tiene sus propios pull-ups de 3 kΩ (manual de Garmin), así que en esa placa prueba primero los otros pasos
 - b) Acorta los cables I2C
 - c) Añade una ferrita al cable
 - d) Apantalla el cable cerca de fuentes intensas de radiofrecuencia
 
-<!--- WB: this needs review in the code. I think that the lidar values are returned in cm, not mm. It may also have implications for other parts of the code.
+**Paso 3: Error de código: aritmética con signo**
 
-**Paso 3: Error de código: desbordamiento**
+La biblioteca del LIDAR-Lite v3HP devuelve la distancia en centímetros como un número de 16 bits sin signo. Un valor negativo solo puede aparecer si el código lo guarda en un tipo con signo y después le resta un desplazamiento, o si lee un valor que nunca se escribió.
 ```cpp
-// Bad code (potential overflow):
-int distance = lidar.read(); // int = -32768 to 32767
-// If actual distance > 32767mm, overflows to negative
-
-// Good code:
-unsigned int distance = lidar.read(); // unsigned = 0 to 65535
-// Or:
-long distance = lidar.read(); // long = much larger range
+// Riverlabs firmware (src/Rio_Sensors.cpp):
+reading = myLidarLite.readDistance(); // centimetres, uint16_t
+if (reading > 0) {                    // zero readings are skipped
+  readings[j++] = reading;
+}
 ```
--->
+Revisa cualquier cambio que hayas hecho en este código y en el código que convierte o promedia las lecturas.
 
 <!-- WB: Has this ever happened? Typically, measurements will not happen during a telemetry event. In any case, this is very advanced as very few users will alter the PCB in this way. If our designs are susceptible to such interference then it will be up to us to improve the design.
 
@@ -1043,20 +1042,22 @@ Arduino IDE:
 2. Search for library name (e.g., "SdFat")
 3. Find correct library:
    - "RTC" by Makuna
-   - "SdFat" by Bill Greiman  
+   - "SdFat" by Bill Greiman
    - "AltSoftSerial" by Paul Stoffregen
+   - "LowPower_LowPowerLab" by LowPowerLab
+   - "LIDAR-Lite" by Garmin
+   - "SPIMemory" by Prajwal Bhattaram
 4. Click Install
 5. Wait for installation
 6. Restart Arduino IDE
 7. Retry compilation
 ```
 
-**Paso 2: Instalación manual (Rocketscream LowPower)**
-```
-The LowPower library requires manual installation:
+**Paso 2: Instalación manual (solo para una biblioteca que no esté en el gestor de bibliotecas)**
 
-1. Go to https://github.com/rocketscream/Low-Power
-2. Click Code → Download ZIP
+El código actual usa LowPower_LowPowerLab, que está en el gestor de bibliotecas. La antigua biblioteca Low-Power de Rocketscream también funciona (compila el mismo código), pero no necesitas las dos. La instalación manual solo hace falta para bibliotecas como RadioHead (sketches LoRa), si tu gestor de bibliotecas no la muestra:
+```
+1. Download the library ZIP (for Rocketscream: https://github.com/rocketscream/Low-Power, Code → Download ZIP)
 3. Extract ZIP file
 4. Rename folder to "Low-Power" (if needed)
 5. Move folder to Arduino libraries directory:
@@ -1098,9 +1099,12 @@ Solution:
 |---------|--------|---------------------|----------|
 | RTC | Makuna | Gestor de bibliotecas | Reloj en tiempo real |
 | SdFat | Bill Greiman | Gestor de bibliotecas | Acceso a tarjeta SD |
-| Rocketscream LowPower | Rocketscream | Manual (GitHub) | Modos de reposo |
+| LowPower_LowPowerLab | LowPowerLab | Gestor de bibliotecas | Modos de reposo |
 | SoftwareSerial | Arduino | Integrada | Modelos celulares |
 | AltSoftSerial | Paul Stoffregen | Gestor de bibliotecas | Modelos celulares |
+| LIDAR-Lite | Garmin | Gestor de bibliotecas | Sensor lidar |
+| SPIMemory | Prajwal Bhattaram | Gestor de bibliotecas | Memoria flash |
+| RadioHead | Mike McCauley | Manual, si no aparece | Solo sketches LoRa |
 
 **⚙️ Prevención:**
 - Instala todas las bibliotecas antes de la primera compilación

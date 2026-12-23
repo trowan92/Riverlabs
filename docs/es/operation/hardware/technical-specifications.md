@@ -11,17 +11,20 @@ A continuación se resumen las principales características de los modelos ultra
 | Especificación               | Ultrasonidos         | Lidar                       |
 |------------------------------|----------------------|-----------------------------|
 | **Modelo de sensor**         | Maxbotix MB7389 HRXL | Garmin Lidarlite v3HP       |
-| **Rango de medición**        | 0.3 m–5 m            | 0.05 m–35 m                 |
+| **Rango de medición**        | 0.3 m–5 m            | hasta 40 m (objetivo con 70 % de reflectividad) |
 | **Resolución**               | 1 mm                 | 1 cm                        |
 | **Resolución (nivel del agua)** | 1 mm              | 1 cm                        |
 | **Resolución (temperatura)** | 0.25°C               | 0.25°C                      |
 | **Resolución (tensión)**     | 0.01 V               | 0.01 V                      |
-| **Precisión (nivel del agua)** | ±5mm               | ± 1%                        |
-| **Anchura del haz**          | Cono de ~15°         | 8 milirradianes             |
+| **Precisión (nivel del agua)** | ±5mm               | ±2,5 cm típica por encima de 2 m, ±5 cm por debajo de 2 m |
+| **Anchura del haz**          | Vea el diagrama del haz en la hoja de datos de MaxBotix | 8 milirradianes de divergencia |
 | **Ángulo de montaje**        | Preferiblemente vertical | Hasta 40° respecto de la vertical |
 | **Superficie objetivo**      | Agua, objetos sólidos | La mayoría de superficies   |
 | **Intervalo de temperatura** | -40°C a +65°C        | -20°C a +60°C               |
 | **CPU**                      | Atmel Atmega328      | Atmel Atmega328             |
+| **Consumo del sensor**       | 2,3 mA a 3,3 V       | 65 mA en espera, 85 mA midiendo, a 5 V |
+
+Los datos de los sensores proceden de la hoja de datos MaxBotix HRXL-MaxSonar-WR y del manual del Garmin LIDAR-Lite v3HP. Para la placa actual, con sus conectores, opciones de batería y consumo en reposo medido, vea [Rio Node v5.1](rio-node-v5-1.md).
 
 
 ## Identificación física

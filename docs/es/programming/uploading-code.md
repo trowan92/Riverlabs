@@ -138,8 +138,10 @@ Durante el funcionamiento, el registrador envía mensajes al puerto serie. Esto 
     - Vuelve a insertar firmemente el cable FTDI
 
 3. **Comprueba la configuración de la placa**
-    - Placa: Arduino Pro o Pro Mini
-    - Procesador: ATmega328P (3.3 V, 8 MHz)
+    - Placa: MiniCore → ATmega328
+    - Reloj: External 8 MHz
+    - Variante: 328P / 328PA
+    - Bootloader: Yes (UART0)
     - Puerto correcto seleccionado
 
 4. **Prueba otro puerto USB** del ordenador
@@ -164,9 +166,12 @@ Durante el funcionamiento, el registrador envía mensajes al puerto serie. Esto 
 
 Este error puede producirse con cualquier biblioteca que falte:
 
-- `LowPower.h` → Instala Rocketscream LowPower (requiere instalación manual)
+- `LowPower.h` → Instala LowPower_LowPowerLab de LowPowerLab
 - `RtcDS3231.h` → Instala RTC by Makuna
 - `AltSoftSerial.h` → Instala AltSoftSerial (solo para los modelos con conectividad celular)
+- `LIDARLite_v3HP.h` → Instala LIDAR-Lite de Garmin
+- `SPIMemory.h` → Instala SPIMemory
+- `RH_RF95.h` → Instala RadioHead (solo para los sketches LoRa)
 
 ---
 
@@ -192,9 +197,9 @@ Este error puede producirse con cualquier biblioteca que falte:
 
 **Posibles causas:**
 
-1. **Velocidad o voltaje del procesador incorrectos**
-    - Deben ser **3.3 V y 8 MHz**, no 5 V y 16 MHz
-    - Vuelve a seleccionar el procesador correcto y carga el código otra vez
+1. **Reloj mal configurado**
+    - El reloj debe ser **External 8 MHz** (MiniCore), no 16 MHz
+    - Vuelve a seleccionar la configuración correcta y carga el código otra vez
 
 2. **Voltaje de la batería demasiado bajo**
     - Comprueba el voltaje de la batería con un multímetro

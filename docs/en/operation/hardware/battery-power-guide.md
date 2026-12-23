@@ -22,6 +22,9 @@ Riverlabs loggers support two battery sizes with two chemistry options:
 | **14500**    | LiPo (Lithium Polymer)           | 3.7 V           | 600–800 mAh     | 14 mm × 50 mm | Smaller, lower capacity                 |
 | **14500**    | LiFePO4 (Lithium Iron Phosphate) | 3.2 V           | 400–600 mAh     | 14 mm × 50 mm | Safer, smaller form factor              |
 
+!!! info "Rio Node v5.1"
+    The Rio Node v5.1 takes a 14500 (AA-size) cell in its two clips, or a battery pack on its white POWER socket. Its solar charger charges to 4.2 V, so **solar boards must use 3.7 V LiPo or Li-ion cells, not LiFePO4**. See [Rio Node v5.1](rio-node-v5-1.md#battery).
+
 **Chemistry Comparison:**
 
 | Feature                   | LiPo (3.7 V)                 | LiFePO4 (3.2 V)               |
@@ -280,14 +283,23 @@ Battery voltage indicates remaining capacity, but the voltage ranges differ betw
 **Typical Solar Setup:**
 
 - Panel: 5–10 W, 6 V
-- Charge Controller: 3.7 V Li-ion compatible
+- Charge controller: built into the Rio Node v5.1 (TI BQ25185); older boards need a 3.7 V Li-ion compatible controller
 - Cable: Weatherproof, strain relief
 - Mounting: Adjustable for sun angle
 
+### Solar on the Rio Node v5.1
+
+The Rio Node v5.1 has its own charger, so the panel connects straight to the green 2-way SOLAR terminal (pin 1 GND, pin 2 +). A Schottky diode stops the battery draining back into the panel at night. Solar boards have jumper SJ3 set to 1–2 when they are built.
+
+- The charger charges at 300 mA to 4.2 V (as set in the v5.1 schematic). Use 3.7 V LiPo or Li-ion cells only.
+- The green LED (D7) shows the charger has input power; the red LED (D5) shows the battery is charging. Use them to check the panel wiring in sunlight.
+- The charger's datasheet recommends an input of up to 5.5 V and turns charging off above about 18 V.
+
 !!! warning "Solar Charging Limitations"
-    - Only charges above 0°C
+    - The Rio Node v5.1 charger does not measure the battery temperature, so it will also charge below 0 °C, which lithium-ion cells do not tolerate well. Older boards with an external controller may stop below 0 °C; check its datasheet.
     - Requires good sun exposure, not suitable for heavily shaded locations
     - May not keep up with telemetry use
+    - In weak light the BQ25185 can draw about 200 µA from the battery (a user report on TI's E2E forum, not yet measured on a Rio Node), more than the whole board uses asleep
 
 ---
 

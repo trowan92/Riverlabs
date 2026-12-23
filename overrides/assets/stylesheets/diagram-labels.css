@@ -1,0 +1,38 @@
+/* Hover labels on diagrams (diagram-labels.js). Each labelled part is a button over the picture; its label pops up on
+   hover, keyboard focus or tap. */
+.rl-spots { position: relative; display: block; max-width: 100%; margin: 0 auto; }
+.rl-spots__stage { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.rl-spots__stage > img { display: block; max-width: 100%; height: auto; }
+.rl-spot {
+  position: absolute; padding: 0; margin: 0; border: 2px solid transparent; border-radius: 4px; background: transparent;
+  cursor: help; font: inherit; line-height: 1.3; -webkit-tap-highlight-color: transparent;
+}
+.rl-spots--tint .rl-spot {
+  background: color-mix(in srgb, var(--c, #d6452e) 16%, transparent);
+  border-color: color-mix(in srgb, var(--c, #d6452e) 55%, transparent);
+}
+.rl-spot::after {   /* a dot marks spots on renders, where tinting would hide the picture */
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--c, #d6452e); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85); opacity: .9;
+}
+.rl-spots--tint .rl-spot::after { display: none; }
+.rl-spot:hover, .rl-spot:focus-visible, .rl-spot.is-open {
+  border-color: var(--c, #d6452e); background: color-mix(in srgb, var(--c, #d6452e) 26%, transparent); outline: none; z-index: 3;
+}
+.rl-spot__tip {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(calc(-50% + var(--dx, 0px)));
+  width: max-content; max-width: min(20rem, 70vw); padding: .45rem .65rem; border-radius: 6px; text-align: left;
+  background: var(--md-default-bg-color, #fff); color: var(--md-default-fg-color, #222);
+  border: 1px solid var(--md-default-fg-color--lighter, #ccc); border-left: 5px solid var(--c, #d6452e);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .22); font-size: .72rem; line-height: 1.4; white-space: normal;
+  opacity: 0; visibility: hidden; transition: opacity .12s; pointer-events: none;
+}
+.rl-spot--below .rl-spot__tip { bottom: auto; top: calc(100% + 10px); }
+.rl-spot__tip b { display: block; font-size: .78rem; margin-bottom: .1rem; }
+.rl-spot:hover .rl-spot__tip, .rl-spot:focus-visible .rl-spot__tip, .rl-spot.is-open .rl-spot__tip { opacity: 1; visibility: visible; }
+.rl-spots__key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; list-style: none; margin: .5rem 0 0; padding: 0; font-size: .7rem; line-height: 1.5; }
+.rl-spots__key li { margin: 0; display: flex; align-items: center; gap: .4rem; }
+.rl-spots__key i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; background: var(--c); }
+.rl-spots__hint { font-size: .7rem; color: var(--md-default-fg-color--light, #666); margin: .3rem 0 0; line-height: 1.4; }
+@media print { .rl-spot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rl-spot__tip { transition: none; } }

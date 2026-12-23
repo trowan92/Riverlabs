@@ -54,6 +54,7 @@ El código de Riverlabs depende de varias bibliotecas externas. Todas pueden ins
     - **LowPower_LowPowerLab** de LowPowerLab: Funciones de suspensión
     - **LIDAR-Lite** de Garmin: Funciones del sensor lidar
     - **SPIMemory** de Prajwal Bhattaram: Funciones de la memoria FLASH
+    - **RadioHead** de Mike McCauley: Radio LoRa (solo para los sketches LoRa, como `wari_lidar_lora`)
 
 
 !!! note "Versión de SdFat"

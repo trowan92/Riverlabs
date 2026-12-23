@@ -34,7 +34,7 @@ Riverlabs loggers use the **MiniCore** board definitions, which provides optimiz
    ```
    https://mcudude.github.io/MiniCore/package_MCUdude_MiniCore_index.json
    ```
-2. Search and install **MiniCore by MCUdude** in the Bard Manager of the Arduino IDE.
+2. Search and install **MiniCore by MCUdude** in the Boards Manager of the Arduino IDE.
 
 For more information, visit the [MiniCore GitHub repository](https://github.com/MCUdude/MiniCore).
 

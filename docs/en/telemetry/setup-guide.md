@@ -478,7 +478,7 @@ Before permanent installation:
 
 **XBee Power Consumption:**
 
-- Sleep: <1 mA
+- Sleep: 11–16 µA for a healthy Rio Node v5.1 (above about 100 µA, something is staying awake)
 - Connected idle: ~10 mA
 - Transmission: ~200 mA (5–10 seconds)
 
