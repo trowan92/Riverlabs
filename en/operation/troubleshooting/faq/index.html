@@ -2394,7 +2394,7 @@
 <h3 id="how-long-does-the-battery-last">How long does the battery last?<a class="headerlink" href="#how-long-does-the-battery-last" title="Permanent link">&para;</a></h3>
 <p><strong>It depends on configuration.</strong> The energy goes to four things:</p>
 <ul>
-<li><strong>Sleeping.</strong> A Rio Node v5.1 sleeps at 11–16 µA, which is only about 0.3–0.4 mAh a day. With the 5 V switch U7 fitted (LIDAR builds) it is about 90 µA, or about 2.2 mAh a day.</li>
+<li><strong>Sleeping.</strong> A Rio Node v5.1 sleeps at 11–16 µA, which is only about 0.3–0.4 mAh a day. With the 5 V switch U7 fitted (LIDAR builds) the datasheet suggests about 90 µA, or about 2.2 mAh a day (calculated, not yet measured).</li>
 <li><strong>Measuring.</strong> The sensor is on for about 2 seconds per measurement. A MaxBotix draws about 2.3 mA; a lidar draws 65–85 mA at 5 V. Shorter logging intervals mean more measurements.</li>
 <li><strong>Sending.</strong> A cellular modem draws around 235 mA on average while it is connected (Digi datasheet), so the number of sends a day often decides the battery life of a telemetry logger.</li>
 <li><strong>Battery self-discharge</strong>, a few percent a month for lithium cells, which on a small cell is comparable to the board's own sleep use.</li>

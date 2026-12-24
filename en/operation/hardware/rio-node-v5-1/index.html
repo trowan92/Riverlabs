@@ -1939,8 +1939,8 @@
 </tr>
 <tr>
 <td>5 V switch U7, if fitted</td>
-<td>75 µA typical, 160 µA at most, all the time</td>
-<td>MIC2544 datasheet. It stays on because its enable pin is tied to the 5 V converter's output, which carries the battery voltage between readings</td>
+<td>75 µA typical, 160 µA at most, all the time (calculated, not confirmed)</td>
+<td>MIC2544 datasheet, at a 5 V input. It stays on because its enable pin is tied to the 5 V converter's output, which carries the battery voltage between readings</td>
 </tr>
 <tr>
 <td>MaxBotix MB7389 on</td>
@@ -1964,7 +1964,7 @@
 </tr>
 </tbody>
 </table>
-<p>The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. On a LIDAR board with U7 fitted, expect about 90 µA. A sleep current well above these figures means something is staying awake, such as a radio or the SD card; see <a href="../../troubleshooting/bench-checks/#measuring-sleep-current">Bench Checks</a>.</p>
+<p>The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. On a LIDAR board with U7 fitted, the datasheet suggests about 90 µA (calculated, not yet measured). A sleep current well above these figures means something is staying awake, such as a radio or the SD card; see <a href="../../troubleshooting/bench-checks/#measuring-sleep-current">Bench Checks</a>.</p>
 <p>How long a battery lasts depends mostly on the sensor and on how often the logger sends data. A MaxBotix logger without telemetry uses very little. A LIDAR draws 65 mA or more while it is on, against 2.3 mA for a MaxBotix, and a cellular modem draws hundreds of milliamps for as long as it is connected.</p>
 <h2 id="firmware">Firmware<a class="headerlink" href="#firmware" title="Permanent link">&para;</a></h2>
 <p>Upload firmware with the MiniCore settings in <a href="../../../programming/uploading-code/">Uploading Code</a>. <code>wari_v2.1.ino</code> matches the v5.1 pin map for a MaxBotix logger without telemetry.</p>
