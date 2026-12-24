@@ -1,111 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/development/installation-details/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/developer-manual/programming/arduino-setup/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/development/thingsboard-integration/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/developer-manual/programming/uploading-code/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/development/xbee-3g-setup/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/developer-manual/technical-reference/installation-details/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/installation/environmental-considerations/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/developer-manual/technical-reference/thingsboard-integration/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/installation/mounting-guide/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/developer-manual/technical-reference/xbee-3g-setup/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/installation/sensor-positioning/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/hardware/battery-power-guide/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/battery-power-guide/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/hardware/data-handling/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/data-handling/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/hardware/internal-components/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/internal-components/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/hardware/maintenance/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/maintenance/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/hardware/technical-specifications/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/rio-node-v5-1/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/installation/environmental-considerations/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/hardware/technical-specifications/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/installation/mounting-guide/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/quick-start/arduino-setup/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/installation/sensor-positioning/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/quick-start/data-download/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/quick-start/arduino-setup/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/quick-start/first-deployment-checklist/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/quick-start/data-download/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/quick-start/quick-start/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/quick-start/first-deployment-checklist/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/troubleshooting/common-issues/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/quick-start/quick-start/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/troubleshooting/diagnostic-flowcharts/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/lora-lorawan-guide/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/operation/troubleshooting/faq/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/setup-guide/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/programming/arduino-setup/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/thingsboard-configuration/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/programming/intro/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/troubleshooting-connections/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/programming/uploading-code/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/xbee-setup-walkthrough/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/lora-lorawan-guide/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/telemetry/xbee4G/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/setup-guide/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/troubleshooting/common-issues/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/thingsboard-configuration/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/troubleshooting/diagnostic-flowcharts/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/troubleshooting-connections/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://trowan92.github.io/Riverlabs/user-manual/troubleshooting/faq/</loc>
-         <lastmod>2026-07-05</lastmod>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/xbee-setup-walkthrough/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://trowan92.github.io/Riverlabs/telemetry/xbee4G/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
 </urlset>
