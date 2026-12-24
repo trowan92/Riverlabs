@@ -16,6 +16,9 @@
   background: var(--c, #d6452e); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85); opacity: .9;
 }
 .rl-spots--tint .rl-spot::after { display: none; }
+/* pictures that already carry numbered markers: no dot, a round highlight on hover */
+.rl-spots--marked .rl-spot::after { display: none; }
+.rl-spots--marked .rl-spot { border-radius: 50%; }
 .rl-spot:hover, .rl-spot:focus-visible, .rl-spot.is-open {
   border-color: var(--c, #d6452e); background: color-mix(in srgb, var(--c, #d6452e) 26%, transparent); outline: none; z-index: 3;
 }

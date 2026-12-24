@@ -1038,6 +1038,8 @@
       
         
       
+        
+      
     
     
     
@@ -1103,6 +1105,34 @@
     
   
     Diagnostic Flowcharts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/bench-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench Checks
   
 
     
@@ -1857,7 +1887,7 @@
 <tr>
 <td>D7</td>
 <td>Green</td>
-<td>The charger has input power (solar panel or supply connected)</td>
+<td>Charger fault. Off in normal use. It lights only if the charger stops for a fault, such as too high an input voltage or an overheated chip (BQ25185 STAT1 output; see the note below)</td>
 </tr>
 <tr>
 <td>D5</td>
@@ -1876,6 +1906,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">The green LED is not a power-good light on v5.1</p>
+<p>D7 is still on the net named PGOOD from the v5.0 charger, which had a power-good output. On v5.1 that net goes to the BQ25185's STAT1 pin, which goes low only on a fault (BQ25185 datasheet, Table 6-2). So in sunlight a working solar board shows the red LED while charging and no green LED.</p>
+</div>
 <h2 id="battery">Battery<a class="headerlink" href="#battery" title="Permanent link">&para;</a></h2>
 <p>The board takes one 3.7 V lithium-ion AA-size (14500) cell in its two Keystone 92 clips, or a battery pack on the POWER socket. Use one or the other, not both.</p>
 <p>Two resistors set the solar charger. In the v5.1 schematic, R11 (18 kΩ) sets a charge voltage of 4.2 V with a 500 mA input limit, and R12 (1 kΩ) sets a charge current of 300 mA (BQ25185 datasheet, Table 6-1 and the ISET equation). See the <a href="../battery-power-guide/">Battery &amp; Power Guide</a> for battery types and safety.</p>
@@ -1904,6 +1938,11 @@
 <td>Bench measurement on a v5.1 with a 3.7 V AA cell, December 2026</td>
 </tr>
 <tr>
+<td>5 V switch U7, if fitted</td>
+<td>75 µA typical, 160 µA at most, all the time</td>
+<td>MIC2544 datasheet. It stays on because its enable pin is tied to the 5 V converter's output, which carries the battery voltage between readings</td>
+</tr>
+<tr>
 <td>MaxBotix MB7389 on</td>
 <td>2.3 mA at 3.3 V</td>
 <td>MaxBotix HRXL-MaxSonar-WR datasheet</td>
@@ -1925,7 +1964,7 @@
 </tr>
 </tbody>
 </table>
-<p>The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. A sleep current above about 100 µA means something is staying awake, such as a radio or the SD card; see <a href="../../troubleshooting/common-issues/">Common Issues</a>.</p>
+<p>The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. On a LIDAR board with U7 fitted, expect about 90 µA. A sleep current well above these figures means something is staying awake, such as a radio or the SD card; see <a href="../../troubleshooting/bench-checks/#measuring-sleep-current">Bench Checks</a>.</p>
 <p>How long a battery lasts depends mostly on the sensor and on how often the logger sends data. A MaxBotix logger without telemetry uses very little. A LIDAR draws 65 mA or more while it is on, against 2.3 mA for a MaxBotix, and a cellular modem draws hundreds of milliamps for as long as it is connected.</p>
 <h2 id="firmware">Firmware<a class="headerlink" href="#firmware" title="Permanent link">&para;</a></h2>
 <p>Upload firmware with the MiniCore settings in <a href="../../../programming/uploading-code/">Uploading Code</a>. <code>wari_v2.1.ino</code> matches the v5.1 pin map for a MaxBotix logger without telemetry.</p>

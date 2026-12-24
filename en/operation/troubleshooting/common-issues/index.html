@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://trowan92.github.io/Riverlabs/operation/troubleshooting/common-issues/">
       
       
-        <link rel="prev" href="../diagnostic-flowcharts/">
+        <link rel="prev" href="../bench-checks/">
       
       
         <link rel="next" href="../faq/">
@@ -894,6 +894,8 @@
       
         
       
+        
+      
     
     
     
@@ -957,6 +959,34 @@
     
   
     Diagnostic Flowcharts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bench-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench Checks
   
 
     
@@ -2114,7 +2144,7 @@
 <li>Disconnect battery, connect ammeter in series</li>
 <li>Power on logger</li>
 <li>Observe current:<ul>
-<li>Sleep: 11–16 µA on a healthy Rio Node v5.1 (good); above about 100 µA, something is staying awake</li>
+<li>Sleep: 11–16 µA on a healthy Rio Node v5.1, or about 90 µA with the 5 V switch U7 fitted (LIDAR builds); well above that, something is staying awake. See <a href="../bench-checks/#measuring-sleep-current">Bench Checks</a> for how to measure it safely</li>
 <li>Active/measuring: a few mA (ultrasonic) to about 100 mA (lidar), for a few seconds (normal, brief)</li>
 <li>Continuously in the mA range: Not sleeping! (problem)</li>
 </ul>

@@ -1038,6 +1038,8 @@
       
         
       
+        
+      
     
     
     
@@ -1103,6 +1105,34 @@
     
   
     Diagramas de Flujo de Diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/bench-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comprobaciones en el Banco
   
 
     
@@ -1857,7 +1887,7 @@
 <tr>
 <td>D7</td>
 <td>Verde</td>
-<td>El cargador recibe alimentación (panel solar o fuente conectada)</td>
+<td>Fallo del cargador. Apagado en uso normal. Solo se enciende si el cargador se detiene por un fallo, como una tensión de entrada demasiado alta o el chip sobrecalentado (salida STAT1 del BQ25185; vea la nota de abajo)</td>
 </tr>
 <tr>
 <td>D5</td>
@@ -1876,6 +1906,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">El LED verde no indica alimentación correcta en la v5.1</p>
+<p>D7 sigue en la red llamada PGOOD del cargador de la v5.0, que tenía una salida de alimentación correcta. En la v5.1 esa red va al pin STAT1 del BQ25185, que solo pasa a nivel bajo cuando hay un fallo (hoja de datos del BQ25185, tabla 6-2). Por eso, a pleno sol, una placa solar que funciona muestra el LED rojo mientras carga y ningún LED verde.</p>
+</div>
 <h2 id="bateria">Batería<a class="headerlink" href="#bateria" title="Permanent link">&para;</a></h2>
 <p>La placa admite una celda de iones de litio de 3,7 V y tamaño AA (14500) en sus dos clips Keystone 92, o un paquete de baterías en el conector POWER. Use una opción u otra, no ambas.</p>
 <p>Dos resistencias configuran el cargador solar. En el esquema de la v5.1, R11 (18 kΩ) fija una tensión de carga de 4,2 V con un límite de entrada de 500 mA, y R12 (1 kΩ) fija una corriente de carga de 300 mA (hoja de datos del BQ25185, tabla 6-1 y la ecuación de ISET). Vea la <a href="../battery-power-guide/">Guía de Baterías y Alimentación</a> para los tipos de batería y la seguridad.</p>
@@ -1904,6 +1938,11 @@
 <td>Medición en banco de una v5.1 con una celda AA de 3,7 V, diciembre de 2026</td>
 </tr>
 <tr>
+<td>Interruptor de 5 V U7, si está montado</td>
+<td>75 µA típico, 160 µA como máximo, todo el tiempo</td>
+<td>Hoja de datos MIC2544. Sigue encendido porque su pin de habilitación está unido a la salida del convertidor de 5 V, que lleva la tensión de la batería entre lecturas</td>
+</tr>
+<tr>
 <td>MaxBotix MB7389 encendido</td>
 <td>2,3 mA a 3,3 V</td>
 <td>Hoja de datos MaxBotix HRXL-MaxSonar-WR</td>
@@ -1925,7 +1964,7 @@
 </tr>
 </tbody>
 </table>
-<p>El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. Un consumo en reposo de más de unos 100 µA indica que algo sigue despierto, como una radio o la tarjeta SD; vea <a href="../../troubleshooting/common-issues/">Problemas Comunes</a>.</p>
+<p>El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. En una placa LIDAR con U7 montado, cuente con unos 90 µA. Un consumo en reposo muy por encima de estas cifras indica que algo sigue despierto, como una radio o la tarjeta SD; vea <a href="../../troubleshooting/bench-checks/#medir-el-consumo-en-reposo">Comprobaciones en el Banco</a>.</p>
 <p>La duración de la batería depende sobre todo del sensor y de la frecuencia con que el registrador envía datos. Un registrador con MaxBotix y sin telemetría consume muy poco. Un LIDAR consume 65 mA o más mientras está encendido, frente a 2,3 mA de un MaxBotix, y un módem celular consume cientos de miliamperios mientras está conectado.</p>
 <h2 id="firmware">Firmware<a class="headerlink" href="#firmware" title="Permanent link">&para;</a></h2>
 <p>Cargue el firmware con la configuración de MiniCore de <a href="../../../programming/uploading-code/">Cargando Código</a>. <code>wari_v2.1.ino</code> coincide con el mapa de pines de la v5.1 para un registrador con MaxBotix y sin telemetría.</p>
