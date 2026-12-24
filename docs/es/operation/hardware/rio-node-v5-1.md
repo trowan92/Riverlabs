@@ -1,7 +1,7 @@
 # Rio Node v5.1
 
 !!! abstract "¿Qué placa es esta?"
-    La Rio Node v5.1 es la placa actual de los registradores Riverlabs (2026). Mide 51,4 × 64,8 mm. Se reconoce por un conector de batería blanco, dos bornes de tornillo verde claro (LIDAR y SOLAR), dos clips para una celda de tamaño AA y un zócalo XBee. Las placas anteriores, Wari y WMOnode, se describen en [Componentes Internos](internal-components.md).
+    La Rio Node v5.1 es la placa actual de los registradores Riverlabs (2026). Mide 51,4 × 64,8 mm. Se reconoce por un conector de batería blanco, dos bornes de tornillo verde claro (LIDAR y SOLAR), dos clips para una celda de tamaño AA y un zócalo XBee. Las placas anteriores, Wari y WMOnode, se describen en [Componentes Internos](internal-components.md). Para distinguir las placas, vea [¿Qué placa tengo?](board-identification.md).
 
 ![Rio Node v5.1, cara superior, con las piezas principales coloreadas según su función](../../assets/images/rio-v51-board-top.jpg){ data-spots="board-top" }<br>
 *Cara superior.*

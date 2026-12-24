@@ -113,6 +113,7 @@ nav:
           - First Deployment Checklist: operation/quick-start/first-deployment-checklist.md
       - Hardware:
           - Rio Node v5.1: operation/hardware/rio-node-v5-1.md
+          - Which Board Do I Have?: operation/hardware/board-identification.md
           - Technical Specifications: operation/hardware/technical-specifications.md
           - Battery & Power Guide: operation/hardware/battery-power-guide.md
 #      - Internal Components: operation/hardware/internal-components.md

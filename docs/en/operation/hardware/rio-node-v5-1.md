@@ -1,7 +1,7 @@
 # Rio Node v5.1
 
 !!! abstract "Which board is this?"
-    The Rio Node v5.1 is the current Riverlabs logger board (2026). It measures 51.4 × 64.8 mm. Look for a white battery socket, two light green screw terminals (LIDAR and SOLAR), two clips for an AA-size cell and an XBee socket. Older Wari and WMOnode boards are described in [Internal Components](internal-components.md).
+    The Rio Node v5.1 is the current Riverlabs logger board (2026). It measures 51.4 × 64.8 mm. Look for a white battery socket, two light green screw terminals (LIDAR and SOLAR), two clips for an AA-size cell and an XBee socket. Older Wari and WMOnode boards are described in [Internal Components](internal-components.md). To tell the boards apart, see [Which board do I have?](board-identification.md).
 
 ![Rio Node v5.1, top side, with the main parts colour coded by job](../../assets/images/rio-v51-board-top.jpg){ data-spots="board-top" }<br>
 *Top side.*

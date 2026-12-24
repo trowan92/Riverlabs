@@ -113,6 +113,7 @@ nav:
           - Lista de Verificación para la Primera Implementación: operation/quick-start/first-deployment-checklist.md
       - Hardware:
           - Rio Node v5.1: operation/hardware/rio-node-v5-1.md
+          - ¿Qué Placa Tengo?: operation/hardware/board-identification.md
           - Especificaciones Técnicas: operation/hardware/technical-specifications.md
           - Guía de Baterías y Alimentación: operation/hardware/battery-power-guide.md
           # - Componentes Internos: operation/hardware/internal-components.md
