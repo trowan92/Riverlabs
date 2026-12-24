@@ -295,7 +295,7 @@ La tensión de la batería indica la capacidad restante, pero los intervalos de 
 La Rio Node v5.1 tiene su propio cargador, así que el panel se conecta directamente al borne verde SOLAR de 2 vías (pin 1 GND, pin 2 +). Un diodo Schottky impide que la batería se descargue hacia el panel por la noche. En las placas con solar, el puente SJ3 se deja en 1–2 al montarlas.
 
 - El cargador carga a 300 mA hasta 4,2 V (según el esquema de la v5.1). Use solo celdas LiPo o de iones de litio de 3,7 V.
-- El LED verde (D7) indica que el cargador recibe alimentación; el LED rojo (D5) indica que la batería se está cargando. Úselos para comprobar el cableado del panel a pleno sol.
+- El LED rojo (D5) indica que la batería se está cargando: úselo para comprobar el cableado del panel a pleno sol. El LED verde (D7) solo se enciende si el cargador indica un fallo, como una tensión del panel demasiado alta, y permanece apagado en uso normal.
 - La hoja de datos del cargador recomienda una entrada de hasta 5,5 V y detiene la carga por encima de unos 18 V.
 
 !!! warning "Limitaciones de la carga solar"

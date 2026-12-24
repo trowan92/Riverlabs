@@ -78,10 +78,13 @@ flowchart LR
 
 | LED | Color | Significado |
 |-----|-------|-------------|
-| D7 | Verde | El cargador recibe alimentación (panel solar o fuente conectada) |
+| D7 | Verde | Fallo del cargador. Apagado en uso normal. Solo se enciende si el cargador se detiene por un fallo, como una tensión de entrada demasiado alta o el chip sobrecalentado (salida STAT1 del BQ25185; vea la nota de abajo) |
 | D5 | Rojo | La batería se está cargando |
 | D3 | Rojo | LED de estado, controlado por el firmware (pin A2) |
 | LED en J4 | Según el botón | La misma señal que D3, a través de una resistencia de 150 Ω |
+
+!!! note "El LED verde no indica alimentación correcta en la v5.1"
+    D7 sigue en la red llamada PGOOD del cargador de la v5.0, que tenía una salida de alimentación correcta. En la v5.1 esa red va al pin STAT1 del BQ25185, que solo pasa a nivel bajo cuando hay un fallo (hoja de datos del BQ25185, tabla 6-2). Por eso, a pleno sol, una placa solar que funciona muestra el LED rojo mientras carga y ningún LED verde.
 
 ## Batería
 
@@ -102,12 +105,13 @@ El procesador lee la tensión de la batería en su pin ADC7, a través de dos re
 | Estado | Corriente | Fuente |
 |--------|-----------|--------|
 | En reposo, toda la placa | 11,3–16 µA | Medición en banco de una v5.1 con una celda AA de 3,7 V, diciembre de 2026 |
+| Interruptor de 5 V U7, si está montado | 75 µA típico, 160 µA como máximo, todo el tiempo | Hoja de datos MIC2544. Sigue encendido porque su pin de habilitación está unido a la salida del convertidor de 5 V, que lleva la tensión de la batería entre lecturas |
 | MaxBotix MB7389 encendido | 2,3 mA a 3,3 V | Hoja de datos MaxBotix HRXL-MaxSonar-WR |
 | LIDAR-Lite v3HP encendido | 65 mA en espera, 85 mA midiendo, a 5 V | Manual del Garmin LIDAR-Lite v3HP |
 | RFM95W transmitiendo | 87 mA a +17 dBm | Hoja de datos HopeRF RFM95W |
 | XBee 3 Cellular transmitiendo | 235 mA de media, 550 mA de pico (LTE-M) | Hoja de datos Digi XBee 3 Cellular |
 
-El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. Un consumo en reposo de más de unos 100 µA indica que algo sigue despierto, como una radio o la tarjeta SD; vea [Problemas Comunes](../troubleshooting/common-issues.md).
+El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. En una placa LIDAR con U7 montado, cuente con unos 90 µA. Un consumo en reposo muy por encima de estas cifras indica que algo sigue despierto, como una radio o la tarjeta SD; vea [Comprobaciones en el Banco](../troubleshooting/bench-checks.md#medir-el-consumo-en-reposo).
 
 La duración de la batería depende sobre todo del sensor y de la frecuencia con que el registrador envía datos. Un registrador con MaxBotix y sin telemetría consume muy poco. Un LIDAR consume 65 mA o más mientras está encendido, frente a 2,3 mA de un MaxBotix, y un módem celular consume cientos de miliamperios mientras está conectado.
 

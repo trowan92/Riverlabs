@@ -78,10 +78,13 @@ flowchart LR
 
 | LED | Colour | Meaning |
 |-----|--------|---------|
-| D7 | Green | The charger has input power (solar panel or supply connected) |
+| D7 | Green | Charger fault. Off in normal use. It lights only if the charger stops for a fault, such as too high an input voltage or an overheated chip (BQ25185 STAT1 output; see the note below) |
 | D5 | Red | The battery is charging |
 | D3 | Red | Status LED, set by the firmware (pin A2) |
 | LED on J4 | Depends on the button | Same firmware signal as D3, through a 150 Ω resistor |
+
+!!! note "The green LED is not a power-good light on v5.1"
+    D7 is still on the net named PGOOD from the v5.0 charger, which had a power-good output. On v5.1 that net goes to the BQ25185's STAT1 pin, which goes low only on a fault (BQ25185 datasheet, Table 6-2). So in sunlight a working solar board shows the red LED while charging and no green LED.
 
 ## Battery
 
@@ -102,12 +105,13 @@ The processor reads the battery voltage on its ADC7 pin, through two 4.7 MΩ res
 | State | Current | Source |
 |-------|---------|--------|
 | Asleep, whole board | 11.3–16 µA | Bench measurement on a v5.1 with a 3.7 V AA cell, December 2026 |
+| 5 V switch U7, if fitted | 75 µA typical, 160 µA at most, all the time | MIC2544 datasheet. It stays on because its enable pin is tied to the 5 V converter's output, which carries the battery voltage between readings |
 | MaxBotix MB7389 on | 2.3 mA at 3.3 V | MaxBotix HRXL-MaxSonar-WR datasheet |
 | LIDAR-Lite v3HP on | 65 mA idle, 85 mA measuring, at 5 V | Garmin LIDAR-Lite v3HP manual |
 | RFM95W sending | 87 mA at +17 dBm | HopeRF RFM95W datasheet |
 | XBee 3 Cellular sending | 235 mA average, 550 mA peak (LTE-M) | Digi XBee 3 Cellular datasheet |
 
-The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. A sleep current above about 100 µA means something is staying awake, such as a radio or the SD card; see [Common Issues](../troubleshooting/common-issues.md).
+The sensor is on for about 2 seconds per reading. Between readings the board should sleep at well under 30 µA. On a LIDAR board with U7 fitted, expect about 90 µA. A sleep current well above these figures means something is staying awake, such as a radio or the SD card; see [Bench Checks](../troubleshooting/bench-checks.md#measuring-sleep-current).
 
 How long a battery lasts depends mostly on the sensor and on how often the logger sends data. A MaxBotix logger without telemetry uses very little. A LIDAR draws 65 mA or more while it is on, against 2.3 mA for a MaxBotix, and a cellular modem draws hundreds of milliamps for as long as it is connected.
 

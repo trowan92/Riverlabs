@@ -488,7 +488,7 @@ Older Wari boards used a 3–4 pin terminal; check the markings on your board.
 
 | LED              | Color  | Function                                      |
 |------------------|--------|-----------------------------------------------|
-| **D7**           | Green  | Charger has input power (solar or supply)     |
+| **D7**           | Green  | Charger fault (off in normal use)             |
 | **D5**           | Red    | Battery charging                              |
 | **D3**           | Red    | Status LED, controlled by the firmware        |
 | **LED on J4**    | Any    | External status LED, same signal as D3        |

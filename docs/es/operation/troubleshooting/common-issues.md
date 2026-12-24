@@ -106,7 +106,7 @@ digitalWrite(XBEE_SLEEP_PIN, HIGH); // Sleep XBee when not transmitting
 - Desconecta la batería y conecta el amperímetro en serie
 - Enciende el registrador
 - Observa la corriente:
-    - Reposo: 11–16 µA en una Rio Node v5.1 en buen estado (bien); por encima de unos 100 µA, algo sigue despierto
+    - Reposo: 11–16 µA en una Rio Node v5.1 en buen estado, o unos 90 µA con el interruptor de 5 V U7 montado (placas LIDAR); muy por encima de eso, algo sigue despierto. Vea [Comprobaciones en el Banco](bench-checks.md#medir-el-consumo-en-reposo) para medirlo con seguridad
     - Activo/midiendo: desde unos pocos mA (ultrasónico) hasta unos 100 mA (lidar), durante unos segundos (normal, brevemente)
     - Continuamente en el rango de los mA: ¡no entra en reposo!
 

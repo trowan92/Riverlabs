@@ -292,7 +292,7 @@ Battery voltage indicates remaining capacity, but the voltage ranges differ betw
 The Rio Node v5.1 has its own charger, so the panel connects straight to the green 2-way SOLAR terminal (pin 1 GND, pin 2 +). A Schottky diode stops the battery draining back into the panel at night. Solar boards have jumper SJ3 set to 1–2 when they are built.
 
 - The charger charges at 300 mA to 4.2 V (as set in the v5.1 schematic). Use 3.7 V LiPo or Li-ion cells only.
-- The green LED (D7) shows the charger has input power; the red LED (D5) shows the battery is charging. Use them to check the panel wiring in sunlight.
+- The red LED (D5) shows the battery is charging: use it to check the panel wiring in sunlight. The green LED (D7) lights only if the charger reports a fault, such as too high a panel voltage, and stays off in normal use.
 - The charger's datasheet recommends an input of up to 5.5 V and turns charging off above about 18 V.
 
 !!! warning "Solar Charging Limitations"

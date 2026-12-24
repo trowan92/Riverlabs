@@ -480,7 +480,7 @@ Las placas Wari anteriores usaban un borne de 3–4 pines; compruebe las marcas 
 
 | LED              | Color  | Función                                            |
 |------------------|--------|----------------------------------------------------|
-| **D7**           | Verde  | El cargador recibe alimentación (solar o fuente)   |
+| **D7**           | Verde  | Fallo del cargador (apagado en uso normal)         |
 | **D5**           | Rojo   | Batería cargándose                                 |
 | **D3**           | Rojo   | LED de estado, controlado por el firmware          |
 | **LED en J4**    | Cualquiera | LED de estado externo, la misma señal que D3   |

@@ -121,6 +121,7 @@ nav:
           - Data Handling: operation/hardware/data-handling.md
       - Troubleshooting:
           - Diagnostic Flowcharts: operation/troubleshooting/diagnostic-flowcharts.md
+          - Bench Checks: operation/troubleshooting/bench-checks.md
           - Common Issues: operation/troubleshooting/common-issues.md
           - FAQ: operation/troubleshooting/faq.md
   - Installation:

@@ -121,6 +121,7 @@ nav:
           - Gestión de Datos: operation/hardware/data-handling.md
       - Solución de Problemas:
           - Diagramas de Flujo de Diagnóstico: operation/troubleshooting/diagnostic-flowcharts.md
+          - Comprobaciones en el Banco: operation/troubleshooting/bench-checks.md
           - Problemas Habituales: operation/troubleshooting/common-issues.md
           - Preguntas Frecuentes: operation/troubleshooting/faq.md
   - Instalación:

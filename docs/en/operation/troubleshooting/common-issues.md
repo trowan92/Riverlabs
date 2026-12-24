@@ -106,7 +106,7 @@ digitalWrite(XBEE_SLEEP_PIN, HIGH); // Sleep XBee when not transmitting
 - Disconnect battery, connect ammeter in series
 - Power on logger
 - Observe current:
-    - Sleep: 11–16 µA on a healthy Rio Node v5.1 (good); above about 100 µA, something is staying awake
+    - Sleep: 11–16 µA on a healthy Rio Node v5.1, or about 90 µA with the 5 V switch U7 fitted (LIDAR builds); well above that, something is staying awake. See [Bench Checks](bench-checks.md#measuring-sleep-current) for how to measure it safely
     - Active/measuring: a few mA (ultrasonic) to about 100 mA (lidar), for a few seconds (normal, brief)
     - Continuously in the mA range: Not sleeping! (problem)
 

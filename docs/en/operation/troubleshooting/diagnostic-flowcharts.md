@@ -417,7 +417,7 @@ flowchart TD
 **Q10: Hardware fault diagnosis**
 
 - **Measure current draw with an ammeter that can read microamps** (a standard multimeter on its µA range, or a uCurrent):
-    - Sleep mode: a healthy Rio Node v5.1 sleeps at **11–16 µA**. Anything above about 30 µA needs checking; above 100 µA something is staying awake (radio, SD card, sensor)
+    - Sleep mode: a healthy Rio Node v5.1 sleeps at **11–16 µA**, or about **90 µA** with the 5 V switch U7 fitted (LIDAR builds). Well above that, something is staying awake (radio, SD card, sensor). See [Bench Checks](bench-checks.md#measuring-sleep-current)
     - Active (measuring): a few mA (ultrasonic) or around 100 mA (lidar), for a few seconds
     - Transmitting: up to about 250 mA average (cellular), with short peaks around 550 mA
 - **Current much higher than expected?**
