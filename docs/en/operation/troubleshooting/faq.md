@@ -53,7 +53,7 @@ See [Technical Specifications](../hardware/technical-specifications.md) for a de
 
 **It depends on configuration.** The energy goes to four things:
 
-- **Sleeping.** A Rio Node v5.1 sleeps at 11–16 µA, which is only about 0.3–0.4 mAh a day. With the 5 V switch U7 fitted (LIDAR builds) it is about 90 µA, or about 2.2 mAh a day.
+- **Sleeping.** A Rio Node v5.1 sleeps at 11–16 µA, which is only about 0.3–0.4 mAh a day. With the 5 V switch U7 fitted (LIDAR builds) the datasheet suggests about 90 µA, or about 2.2 mAh a day (calculated, not yet measured).
 - **Measuring.** The sensor is on for about 2 seconds per measurement. A MaxBotix draws about 2.3 mA; a lidar draws 65–85 mA at 5 V. Shorter logging intervals mean more measurements.
 - **Sending.** A cellular modem draws around 235 mA on average while it is connected (Digi datasheet), so the number of sends a day often decides the battery life of a telemetry logger.
 - **Battery self-discharge**, a few percent a month for lithium cells, which on a small cell is comparable to the board's own sleep use.

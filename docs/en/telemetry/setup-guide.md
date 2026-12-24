@@ -478,7 +478,7 @@ Before permanent installation:
 
 **XBee Power Consumption:**
 
-- Sleep: 11–16 µA for a healthy Rio Node v5.1, or about 90 µA with the 5 V switch U7 fitted (LIDAR builds); well above that, something is staying awake
+- Sleep: 11–16 µA for a healthy Rio Node v5.1, or about 90 µA with the 5 V switch U7 fitted (LIDAR builds; calculated, not yet measured); well above that, something is staying awake
 - Connected idle: ~10 mA
 - Transmission: ~200 mA (5–10 seconds)
 

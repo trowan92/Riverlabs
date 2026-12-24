@@ -417,7 +417,7 @@ flowchart TD
 **P10: Diagnóstico de hardware**
 
 - **Mide la corriente con un amperímetro que mida microamperios** (un multímetro normal en su escala de µA, o un uCurrent):
-    - Reposo: una Rio Node v5.1 en buen estado consume **11–16 µA**, o unos **90 µA** con el interruptor de 5 V U7 montado (placas LIDAR). Muy por encima de eso, algo sigue despierto (radio, tarjeta SD, sensor). Vea [Comprobaciones en el Banco](bench-checks.md#medir-el-consumo-en-reposo)
+    - Reposo: una Rio Node v5.1 en buen estado consume **11–16 µA**, o unos **90 µA** con el interruptor de 5 V U7 montado (placas LIDAR; calculado, aún sin medir). Muy por encima de eso, algo sigue despierto (radio, tarjeta SD, sensor). Vea [Comprobaciones en el Banco](bench-checks.md#medir-el-consumo-en-reposo)
     - Midiendo: unos pocos mA (ultrasónico) o unos 100 mA (lidar), durante unos segundos
     - Transmitiendo: hasta unos 250 mA de media (celular), con picos breves de unos 550 mA
 - **¿Consumo mucho mayor?**

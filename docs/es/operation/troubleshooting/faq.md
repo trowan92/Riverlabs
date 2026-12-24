@@ -74,7 +74,7 @@ Consulta la [especificaciones técnicas](../hardware/technical-specifications.md
 
 **Depende de la configuración.** La energía se reparte entre cuatro cosas:
 
-- **Reposo.** Una Rio Node v5.1 consume 11–16 µA en reposo, solo unos 0,3–0,4 mAh al día. Con el interruptor de 5 V U7 montado (placas LIDAR) son unos 90 µA, unos 2,2 mAh al día.
+- **Reposo.** Una Rio Node v5.1 consume 11–16 µA en reposo, solo unos 0,3–0,4 mAh al día. Con el interruptor de 5 V U7 montado (placas LIDAR), la hoja de datos indica unos 90 µA, unos 2,2 mAh al día (calculado, aún sin medir).
 - **Medición.** El sensor está encendido unos 2 segundos por medición. Un MaxBotix consume unos 2,3 mA; un lidar, 65–85 mA a 5 V. Con intervalos de registro más cortos hay más mediciones.
 - **Envío.** Un módem celular consume unos 235 mA de media mientras está conectado (hoja de datos de Digi), así que el número de envíos al día suele decidir la autonomía de un registrador con telemetría.
 - **Autodescarga de la batería**, un pequeño porcentaje al mes en las celdas de litio, que en una celda pequeña es comparable al consumo en reposo de la propia placa.

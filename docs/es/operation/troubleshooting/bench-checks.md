@@ -52,8 +52,8 @@ El consumo en reposo es la forma más rápida de saber si un registrador durará
 
 | Placa | En reposo | Fuente |
 |-------|-----------|--------|
-| Rio Node v5.1 sin U7 | 11–16 µA | Medición en banco de una v5.1 con una celda AA de 3,7 V, diciembre de 2026 |
-| Rio Node v5.1 con U7 montado (placas LIDAR) | Unos 90 µA: U7 añade 75 µA típicos, 160 µA como máximo | Hoja de datos MIC2544; aún no medido en una Rio Node |
+| Rio Node v5.1, medida | 16 µA | Medición en banco de una v5.1 con una celda AA de 3,7 V, diciembre de 2026. Se vieron lecturas de 11–16 µA |
+| Rio Node v5.1 con U7 montado (placas LIDAR) | Unos 90 µA, **calculado, sin confirmar** | Calculado a partir de la hoja de datos MIC2544, que da 75 µA típicos (160 µA como máximo) para U7 encendido, con 5 V de entrada. Con la tensión de la batería puede consumir menos. Aún no se sabe si la placa medida tenía U7 montado |
 
 ### Si el consumo en reposo es demasiado alto
 

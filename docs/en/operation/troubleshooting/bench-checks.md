@@ -52,8 +52,8 @@ The sleep current is the quickest way to tell whether a logger will last in the 
 
 | Board | Asleep | Source |
 |-------|--------|--------|
-| Rio Node v5.1 without U7 | 11–16 µA | Bench measurement on a v5.1 with a 3.7 V AA cell, December 2026 |
-| Rio Node v5.1 with U7 fitted (LIDAR builds) | About 90 µA: U7 adds 75 µA typical, 160 µA at most | MIC2544 datasheet; not yet measured on a Rio Node |
+| Rio Node v5.1, measured | 16 µA | Bench measurement on a v5.1 with a 3.7 V AA cell, December 2026. Readings of 11–16 µA were seen |
+| Rio Node v5.1 with U7 fitted (LIDAR builds) | About 90 µA, **calculated, not confirmed** | Calculated from the MIC2544 datasheet, which gives 75 µA typical (160 µA at most) for U7 when it is on, at a 5 V input. At battery voltage it may draw less. It is not yet known whether the measured board had U7 fitted |
 
 ### If the sleep current is too high
 

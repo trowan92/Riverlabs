@@ -105,13 +105,13 @@ El procesador lee la tensión de la batería en su pin ADC7, a través de dos re
 | Estado | Corriente | Fuente |
 |--------|-----------|--------|
 | En reposo, toda la placa | 11,3–16 µA | Medición en banco de una v5.1 con una celda AA de 3,7 V, diciembre de 2026 |
-| Interruptor de 5 V U7, si está montado | 75 µA típico, 160 µA como máximo, todo el tiempo | Hoja de datos MIC2544. Sigue encendido porque su pin de habilitación está unido a la salida del convertidor de 5 V, que lleva la tensión de la batería entre lecturas |
+| Interruptor de 5 V U7, si está montado | 75 µA típico, 160 µA como máximo, todo el tiempo (calculado, sin confirmar) | Hoja de datos MIC2544, con 5 V de entrada. Sigue encendido porque su pin de habilitación está unido a la salida del convertidor de 5 V, que lleva la tensión de la batería entre lecturas |
 | MaxBotix MB7389 encendido | 2,3 mA a 3,3 V | Hoja de datos MaxBotix HRXL-MaxSonar-WR |
 | LIDAR-Lite v3HP encendido | 65 mA en espera, 85 mA midiendo, a 5 V | Manual del Garmin LIDAR-Lite v3HP |
 | RFM95W transmitiendo | 87 mA a +17 dBm | Hoja de datos HopeRF RFM95W |
 | XBee 3 Cellular transmitiendo | 235 mA de media, 550 mA de pico (LTE-M) | Hoja de datos Digi XBee 3 Cellular |
 
-El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. En una placa LIDAR con U7 montado, cuente con unos 90 µA. Un consumo en reposo muy por encima de estas cifras indica que algo sigue despierto, como una radio o la tarjeta SD; vea [Comprobaciones en el Banco](../troubleshooting/bench-checks.md#medir-el-consumo-en-reposo).
+El sensor está encendido unos 2 segundos por lectura. Entre lecturas, la placa debería consumir bastante menos de 30 µA. En una placa LIDAR con U7 montado, la hoja de datos indica unos 90 µA (calculado, aún sin medir). Un consumo en reposo muy por encima de estas cifras indica que algo sigue despierto, como una radio o la tarjeta SD; vea [Comprobaciones en el Banco](../troubleshooting/bench-checks.md#medir-el-consumo-en-reposo).
 
 La duración de la batería depende sobre todo del sensor y de la frecuencia con que el registrador envía datos. Un registrador con MaxBotix y sin telemetría consume muy poco. Un LIDAR consume 65 mA o más mientras está encendido, frente a 2,3 mA de un MaxBotix, y un módem celular consume cientos de miliamperios mientras está conectado.
 

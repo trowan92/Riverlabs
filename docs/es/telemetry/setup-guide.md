@@ -447,7 +447,7 @@ Antes de la instalación definitiva:
 
 **Consumo del XBee:**
 
-- Suspensión: 11–16 µA en una Rio Node v5.1 en buen estado, o unos 90 µA con el interruptor de 5 V U7 montado (placas LIDAR); muy por encima de eso, algo sigue despierto.
+- Suspensión: 11–16 µA en una Rio Node v5.1 en buen estado, o unos 90 µA con el interruptor de 5 V U7 montado (placas LIDAR; calculado, aún sin medir); muy por encima de eso, algo sigue despierto.
 - Conectado en reposo: ~10 mA.
 - Transmisión: ~200 mA (5–10 segundos).
 
